@@ -4,6 +4,7 @@ import {
   FaBuildingColumns,
   FaCartShopping,
   FaCode,
+  FaFacebookF,
   FaFolderOpen,
   FaGithub,
   FaLinkedinIn,
@@ -23,6 +24,7 @@ export const site = {
   github: "https://github.com/prosperpaul",
   linkedin: "https://www.linkedin.com/in/chiamaka-prosper-nkwazema",
   twitter: "https://x.com/slimzzzy25576",
+  facebook: "https://www.facebook.com/share/1EWoAgvQrk/",
 } as const;
 
 export const navLinks = [
@@ -55,6 +57,7 @@ export const socials: SocialLink[] = [
   { href: site.github, label: "GitHub", icon: FaGithub },
   { href: site.linkedin, label: "LinkedIn", icon: FaLinkedinIn },
   { href: site.twitter, label: "Twitter", icon: FaXTwitter },
+  { href: site.facebook, label: "Facebook", icon: FaFacebookF },
 ];
 
 export type Stat = { title: string; value: string; icon: IconType };

@@ -1,10 +1,11 @@
-import { FaEnvelope, FaGithub, FaLinkedinIn } from "react-icons/fa6";
+import { FaEnvelope, FaFacebookF, FaGithub, FaLinkedinIn } from "react-icons/fa6";
 import { site } from "@/data/portfolio";
 import { Container } from "./ui";
 
 const links = [
   { href: site.github, label: "GitHub", icon: FaGithub, external: true },
   { href: site.linkedin, label: "LinkedIn", icon: FaLinkedinIn, external: true },
+  { href: site.facebook, label: "Facebook", icon: FaFacebookF, external: true },
   { href: `mailto:${site.email}`, label: "Email", icon: FaEnvelope, external: false },
 ];
 
