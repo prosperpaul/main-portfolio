@@ -12,7 +12,7 @@ const cards: { title: string; value: string; href: string; icon: IconType; exter
 
 export default function Contact() {
   return (
-    <section id="contact" className="bg-surface py-16 md:py-24">
+    <section id="contact" className="bg-page py-16 md:py-24">
       <Container>
         <SectionHeader
           label="Let’s Work Together"

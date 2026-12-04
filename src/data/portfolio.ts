@@ -104,6 +104,50 @@ export const services: Service[] = [
   },
 ];
 
+export type Testimonial = {
+  /** Short line from the quote, shown large at the top of the card */
+  highlight: string;
+  quote: string;
+  name: string;
+  role: string;
+  relation: "Client" | "Colleague";
+};
+
+export const testimonials: Testimonial[] = [
+  {
+    highlight: "Delivered something that exceeded my expectations.",
+    quote:
+      "Working with her was such a great experience. She did an amazing job bringing my portfolio website to life, and I genuinely love how it turned out. The design is clean, visually appealing, well-structured, and captures exactly the professional image I wanted to present. She paid attention to the details, understood my vision, and delivered something that exceeded my expectations. If you’re looking for someone who can turn your ideas into a beautiful and functional website, I definitely recommend her. Thank you for bringing my vision to life!",
+    name: "Chioma Marvellous Ekenobi",
+    role: "Content Creator",
+    relation: "Client",
+  },
+  {
+    highlight: "It’s been months now and it’s working perfectly.",
+    quote:
+      "Prosper developed a website for my French academy and it was exceptional. It’s been months now and it’s working perfectly. I do much admire her passion & drive.",
+    name: "Ekekwe Chinecherem Johnson",
+    role: "French Language Exam Preparation Coach",
+    relation: "Client",
+  },
+  {
+    highlight: "An invaluable member of the team.",
+    quote:
+      "She is an incredibly hardworking, selfless and dedicated frontend developer who genuinely cares about the growth of the product and consistently strives to deliver her best. Her leadership, humility and passion for her work make her an invaluable member of the team. Beyond her technical abilities, she has a great sense of humour and is genuinely a pleasure to work with.",
+    name: "Akor Donald Ayibapreye",
+    role: "Software Engineer / Technical Product & AI Lead",
+    relation: "Colleague",
+  },
+  {
+    highlight: "I would always recommend her.",
+    quote:
+      "I met Chiamaka during backend development training at TS Academy. During the session, she was very vibrant, a good listener and someone who is very enthusiastic. After the training, I was fortunate to be in the same project group with her, where I was able to experience her full capabilities in teamwork, attention to detail, time management, and communication. I would always recommend her to anyone who needs a colleague, friend or a staff who can carry out tasks diligently without any hassle.",
+    name: "Olabode Showole",
+    role: "Software Developer",
+    relation: "Colleague",
+  },
+];
+
 export type Project = {
   title: string;
   description: string;

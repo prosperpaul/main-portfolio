@@ -45,7 +45,7 @@ export default async function OpengraphImage() {
           padding: "64px 72px",
           gap: 56,
           background:
-            "radial-gradient(circle at 15% 85%, rgba(249,115,22,0.22) 0%, transparent 45%), radial-gradient(circle at 90% 10%, rgba(251,146,60,0.16) 0%, transparent 40%), #0a0f0d",
+            "radial-gradient(circle at 15% 85%, rgba(249,115,22,0.22) 0%, transparent 45%), radial-gradient(circle at 90% 10%, rgba(251,146,60,0.16) 0%, transparent 40%), #0a1128",
           color: "#ffffff",
           fontFamily: "Sora",
         }}
@@ -72,7 +72,7 @@ export default async function OpengraphImage() {
           <div style={{ display: "flex", marginTop: 10, fontSize: 44, fontWeight: 800, color: ACCENT }}>
             Frontend Developer
           </div>
-          <div style={{ display: "flex", marginTop: 24, fontSize: 26, lineHeight: 1.45, color: "#9ca3af", maxWidth: 620 }}>
+          <div style={{ display: "flex", marginTop: 24, fontSize: 26, lineHeight: 1.45, color: "#a3adc2", maxWidth: 620 }}>
             I turn slow, underperforming websites and apps into fast, high-converting products.
           </div>
 
