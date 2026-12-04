@@ -16,7 +16,7 @@ import {
 
 export const site = {
   name: "Chiamaka Prosper",
-  email: "nkwazemchiamaka@gmail.com",
+  email: "chiamakankwazema@gmail.com",
   phone: "+2348109992453",
   phoneDisplay: "+234-810-999-2453",
   whatsapp: "https://wa.me/2348109992453",
