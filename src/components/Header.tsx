@@ -70,10 +70,9 @@ export default function Header() {
         <Container className="flex h-full items-center justify-between">
           <ExternalLink
             href={site.linkedin}
-            className="flex items-center gap-2 font-script text-3xl font-bold text-ink transition-colors hover:text-accent"
+            className="font-script text-2xl font-bold whitespace-nowrap text-ink transition-colors hover:text-accent xs:text-3xl"
           >
-            <FaLeaf className="text-lg text-accent" />
-            <span>{site.name}</span>
+            {site.name}
           </ExternalLink>
 
           <nav
