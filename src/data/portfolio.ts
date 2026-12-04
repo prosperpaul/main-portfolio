@@ -1,0 +1,175 @@
+import type { IconType } from "react-icons";
+import {
+  FaBolt,
+  FaBuildingColumns,
+  FaCartShopping,
+  FaCode,
+  FaFolderOpen,
+  FaGithub,
+  FaLinkedinIn,
+  FaMobileScreen,
+  FaUsers,
+  FaUserTie,
+  FaXTwitter,
+} from "react-icons/fa6";
+
+export const site = {
+  name: "Chiamaka Prosper",
+  email: "nkwazemchiamaka@gmail.com",
+  phone: "+2348109992453",
+  phoneDisplay: "+234-810-999-2453",
+  whatsapp: "https://wa.me/2348109992453",
+  cv: "/assets/Amaka_Nkwazema_CV.pdf",
+  github: "https://github.com/prosperpaul",
+  linkedin: "https://www.linkedin.com/in/chiamaka-prosper-nkwazema",
+  twitter: "https://x.com/slimzzzy25576",
+} as const;
+
+export const navLinks = [
+  { href: "#about", label: "About" },
+  { href: "#services", label: "Services" },
+  { href: "#portfolio", label: "Portfolio" },
+  { href: "#contact", label: "Contact" },
+] as const;
+
+export const tagline =
+  "Frontend Developer helping startups and businesses turn slow, underperforming websites and apps into fast, high-converting products.";
+
+export const about = [
+  "I’m Chiamaka Prosper Nkwazema, a Frontend Developer with 3+ years of experience helping startups and businesses turn slow, underperforming websites and apps into fast, high-converting products.",
+  "I build responsive, scalable frontends that don’t just look good; they perform. Using React, Next.js, TypeScript, and Tailwind CSS, I turn Figma designs into smooth experiences that work on every device. I also build fullstack projects, including REST API integrations and real-time features.",
+];
+
+export const currentRole = "Most recently built a telehealth platform at Caretekk.";
+
+export const typingWords = [
+  "Front-End Developer",
+  "React Specialist",
+  "UI/UX Developer",
+  "Next.js Engineer",
+];
+
+export type SocialLink = { href: string; label: string; icon: IconType };
+
+export const socials: SocialLink[] = [
+  { href: site.github, label: "GitHub", icon: FaGithub },
+  { href: site.linkedin, label: "LinkedIn", icon: FaLinkedinIn },
+  { href: site.twitter, label: "Twitter", icon: FaXTwitter },
+];
+
+export type Stat = { title: string; value: string; icon: IconType };
+
+export const stats: Stat[] = [
+  { title: "Experience", value: "3+ Years Working", icon: FaUserTie },
+  { title: "Github Repos", value: "30+ Repositories", icon: FaGithub },
+  { title: "Clients", value: "5+ Worldwide", icon: FaUsers },
+  { title: "Projects", value: "20+ Completed", icon: FaFolderOpen },
+];
+
+export type Service = { title: string; description: string; icon: IconType };
+
+export const services: Service[] = [
+  {
+    title: "High-Converting, Mobile-First Websites",
+    description:
+      "Fast, responsive websites designed mobile-first, turning slow, underperforming pages into products that load quickly and convert visitors on every device.",
+    icon: FaMobileScreen,
+  },
+  {
+    title: "Clean, Scalable Code",
+    description:
+      "Maintainable, component-based React and Next.js codebases written in TypeScript, so your product is easy to extend as your business grows.",
+    icon: FaCode,
+  },
+  {
+    title: "Smooth E-commerce Experiences",
+    description:
+      "Seamless shopping flows from product discovery and search to cart and checkout, built to keep customers moving towards the purchase.",
+    icon: FaCartShopping,
+  },
+  {
+    title: "Fintech & Digital Banking UI",
+    description:
+      "Secure, intuitive interfaces for financial products: dashboards, transactions, transfers and account flows that users can trust.",
+    icon: FaBuildingColumns,
+  },
+  {
+    title: "Real-Time Features & API Integration",
+    description:
+      "REST API integrations and real-time functionality that connect your frontend to live data, authentication and backend services.",
+    icon: FaBolt,
+  },
+];
+
+export type Project = {
+  title: string;
+  description: string;
+  image: string;
+  alt: string;
+  demo: string;
+  source: string;
+  tags: string[];
+};
+
+export const projects: Project[] = [
+  {
+    title: "Digital Accessories",
+    description:
+      "Modern e-commerce platform with dynamic search, real-time cart updates, and Redux state management. Responsive design ensures a seamless shopping experience on any device.",
+    image: "/assets/ecommers.png",
+    alt: "Digital Accessories E-commerce App",
+    demo: "https://shop4games.vercel.app/",
+    source: "https://github.com/prosperpaul/online-shop",
+    tags: ["React", "Redux", "Tailwind"],
+  },
+  {
+    title: "School Management System",
+    description:
+      "A comprehensive school management solution with features for student records, attendance tracking, grade management, and communication between teachers and parents. Built with Next.js, postgres, and supabase.",
+    image: "/assets/Screenshot 2026-05-12 224031.png",
+    alt: "School Management System",
+    demo: "https://scholaris-pearl.vercel.app",
+    source: "https://github.com/prosperpaul/scholaris",
+    tags: ["Next.js", "PostgreSQL", "Supabase"],
+  },
+  {
+    title: "HR Dashboard",
+    description:
+      "A people-operations platform to run payroll in Naira, approve leave, track attendance, review performance and manage hiring from one dashboard. Features role-based access for Admin, HR, Manager and Employee, with a live demo where you can explore each role without signing up.",
+    image: "/assets/hr-dashboard.png",
+    alt: "HR Dashboard people operations platform",
+    demo: "https://hr-dashboard-six-nu.vercel.app/",
+    source: "https://github.com/prosperpaul/hr-dashboard",
+    tags: ["Next.js", "TypeScript", "Prisma", "NextAuth", "Tailwind"],
+  },
+  {
+    title: "Haven Properties",
+    description:
+      "A real estate platform for finding verified Nigerian properties in Lagos, Abuja and beyond. Users can browse residences, connect with agents, explore mortgage options, save favourites and list their own property, all wrapped in a warm, modern design with smooth animations.",
+    image: "/assets/haven-properties.png",
+    alt: "Haven Properties real estate website",
+    demo: "https://villa-estate.vercel.app/residences",
+    source: "https://github.com/prosperpaul/villa-estate",
+    tags: ["Next.js", "TypeScript", "NextAuth", "Framer Motion", "Tailwind"],
+  },
+  {
+    title: "E-commerce Store",
+    description:
+      "A full-stack e-commerce store is a website where people buy and sell products online. It allows customers to browse items, add them to a cart, and complete purchases through secure payment systems. It helps businesses reach more customers while making shopping fast and convenient.",
+    image: "/assets/online-store.png",
+    alt: "Online Store",
+    demo: "https://online-store-kappa-eight.vercel.app/",
+    source: "https://github.com/prosperpaul/Online-Store",
+    tags: ["Next.js", "Clerk", "Prisma", "Tailwind"],
+  },
+  {
+    title: "Library Management System",
+    description:
+      "A library management system is a software application designed to manage and organize the operations of a library. It allows librarians to catalog books, manage user accounts, track borrowed items, and generate reports. It also provides a user-friendly interface for patrons to search for books, reserve them, and view their borrowing history.",
+    image: "/assets/library.png",
+    alt: "Library Management System",
+    demo: "https://library-management-system-5.vercel.app/",
+    source: "https://github.com/prosperpaul/Library-Management-System",
+    tags: ["Next.js", "Tailwind", "Node.js", "MongoDB", "Express.js"],
+  },
+];
