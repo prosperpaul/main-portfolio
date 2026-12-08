@@ -27,8 +27,9 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image", title, description },
 };
 
-// Applies the saved theme before first paint so light-mode users don't see a dark flash.
-const themeScript = `try{if(localStorage.getItem("portfolio-theme")==="light")document.documentElement.classList.add("light")}catch(e){}`;
+// Runs before first paint: applies the saved theme (no dark flash for light-mode users) and
+// adds the "js" class, which lets scroll-reveal content start hidden only when JS can reveal it.
+const themeScript = `document.documentElement.classList.add("js");try{if(localStorage.getItem("portfolio-theme")==="light")document.documentElement.classList.add("light")}catch(e){}`;
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (

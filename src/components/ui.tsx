@@ -1,9 +1,9 @@
-import type { ComponentProps } from "react";
+import type { ComponentProps, CSSProperties } from "react";
 
 type ButtonVariant = "primary" | "outline";
 
 const base =
-  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-lg px-6 py-3 text-sm font-medium transition-all duration-250 hover:-translate-y-0.5 hover:shadow-glow active:translate-y-0";
+  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-lg px-6 py-3 text-sm font-medium transition-all duration-250 hover:-translate-y-0.5 hover:shadow-glow active:translate-y-0 active:scale-[0.97]";
 
 const variants: Record<ButtonVariant, string> = {
   primary: "bg-accent text-white hover:bg-accent-dark",
@@ -12,6 +12,24 @@ const variants: Record<ButtonVariant, string> = {
 
 export function buttonClass(variant: ButtonVariant = "primary", extra = "") {
   return `${base} ${variants[variant]} ${extra}`;
+}
+
+type RevealVariant = "up" | "left" | "right" | "scale" | "fade";
+
+/**
+ * Props that make an element animate in when it scrolls into view (see MotionEffects + globals.css).
+ * Spread onto any element: <div {...reveal("up", 100)}>. Use on server-rendered elements only.
+ */
+export function reveal(variant: RevealVariant = "up", delayMs = 0) {
+  return {
+    "data-reveal": variant,
+    style: { "--reveal-delay": `${delayMs}ms` } as CSSProperties,
+  };
+}
+
+/** Soft orange glow that follows the cursor. Place as the first child of a [data-spotlight] card. */
+export function Spotlight() {
+  return <span aria-hidden className="spotlight" />;
 }
 
 /** Opens in a new tab with safe rel attributes. */
@@ -30,9 +48,18 @@ export function SectionHeader({
 }) {
   return (
     <div className="mb-12 text-center">
-      <p className="mb-2 text-sm font-medium text-ink">{label}</p>
-      <h2 className="mb-3 text-3xl font-bold text-accent">{title}</h2>
-      {intro && <p className="mx-auto max-w-[600px] leading-relaxed text-ink-soft">{intro}</p>}
+      <p {...reveal("up")} className="mb-2 text-sm font-medium text-ink">
+        {label}
+      </p>
+      <div {...reveal("up", 80)} className="mb-4">
+        <h2 className="mb-3 text-3xl font-bold text-accent">{title}</h2>
+        <span aria-hidden className="reveal-line mx-auto block h-1 w-12 rounded-full bg-linear-to-r from-accent to-accent-light" />
+      </div>
+      {intro && (
+        <p {...reveal("up", 160)} className="mx-auto max-w-[600px] leading-relaxed text-ink-soft">
+          {intro}
+        </p>
+      )}
     </div>
   );
 }

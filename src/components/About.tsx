@@ -1,7 +1,8 @@
 import Image from "next/image";
 import { FaGithub, FaLinkedinIn } from "react-icons/fa6";
 import { about, currentRole, site, stats } from "@/data/portfolio";
-import { buttonClass, Container, ExternalLink, SectionHeader } from "./ui";
+import CountUp from "./motion/CountUp";
+import { buttonClass, Container, ExternalLink, reveal, SectionHeader } from "./ui";
 
 export default function About() {
   return (
@@ -10,7 +11,10 @@ export default function About() {
         <SectionHeader label="Get to Know" title="About Chiamaka" />
 
         <div className="grid items-center gap-12 text-center max-xs:p-6 lg:grid-cols-[1fr_1.2fr] lg:text-left">
-          <div className="relative mx-auto w-full max-w-[350px] overflow-hidden rounded-2xl bg-linear-135 from-accent to-accent-dark p-1 lg:max-w-none">
+          <div
+            {...reveal("left")}
+            className="group relative mx-auto w-full max-w-[350px] overflow-hidden rounded-2xl bg-linear-135 from-accent to-accent-dark p-1 transition-shadow duration-500 hover:shadow-glow lg:max-w-none"
+          >
             <div className="absolute -top-1/2 -left-1/2 z-10 size-full rotate-45 bg-linear-135 from-transparent via-white/10 to-transparent" />
             <div className="relative aspect-3/4 overflow-hidden rounded-xl">
               <Image
@@ -18,38 +22,44 @@ export default function About() {
                 alt={site.name}
                 fill
                 sizes="(min-width: 1025px) 480px, 350px"
-                className="-scale-x-100 object-cover"
+                className="-scale-x-100 object-cover transition-transform duration-700 ease-(--ease-out-expo) group-hover:-scale-x-105 group-hover:scale-y-105"
               />
             </div>
           </div>
 
           <div className="flex flex-col gap-6">
             <div className="grid grid-cols-2 gap-4">
-              {stats.map(({ title, value, icon: Icon }) => (
+              {stats.map(({ title, value, icon: Icon }, i) => (
                 <div
                   key={title}
-                  className="rounded-xl border border-line bg-card p-5 text-center transition-all duration-250 hover:-translate-y-0.5 hover:border-accent light:shadow-soft"
+                  {...reveal("scale", i * 90)}
+                  className="group rounded-xl border border-line bg-card p-5 text-center transition-all duration-250 hover:-translate-y-0.5 hover:border-accent light:shadow-soft"
                 >
-                  <Icon className="mx-auto mb-3 text-xl text-accent" />
+                  <Icon className="mx-auto mb-3 text-xl text-accent transition-transform duration-300 group-hover:scale-125" />
                   <h4 className="mb-1 font-semibold text-ink">{title}</h4>
-                  <p className="text-sm text-ink-soft">{value}</p>
+                  <p className="text-sm text-ink-soft">
+                    <StatValue value={value} />
+                  </p>
                 </div>
               ))}
             </div>
 
             <div className="flex flex-col gap-4">
-              {about.map((paragraph) => (
-                <p key={paragraph} className="leading-[1.8] text-ink-soft">
+              {about.map((paragraph, i) => (
+                <p key={paragraph} {...reveal("up", 100 + i * 100)} className="leading-[1.8] text-ink-soft">
                   {paragraph}
                 </p>
               ))}
-              <p className="inline-flex items-center justify-center gap-2 font-medium text-ink lg:justify-start">
-                <span className="size-2 shrink-0 rounded-full bg-accent" aria-hidden />
+              <p {...reveal("up", 300)} className="inline-flex items-center justify-center gap-2 font-medium text-ink lg:justify-start">
+                <span className="relative flex size-2 shrink-0" aria-hidden>
+                  <span className="absolute inline-flex size-full animate-ping rounded-full bg-accent opacity-60 motion-reduce:hidden" />
+                  <span className="relative inline-flex size-2 rounded-full bg-accent" />
+                </span>
                 {currentRole}
               </p>
             </div>
 
-            <div className="flex flex-wrap justify-center gap-4 lg:justify-start">
+            <div {...reveal("up", 400)} className="flex flex-wrap justify-center gap-4 lg:justify-start">
               <a href={site.whatsapp} className={buttonClass("primary")}>
                 Let&apos;s Talk
               </a>
@@ -64,5 +74,17 @@ export default function About() {
         </div>
       </Container>
     </section>
+  );
+}
+
+/** "20+ Completed" -> the number counts up, the rest stays as text. */
+function StatValue({ value }: { value: string }) {
+  const match = value.match(/^(\d+)(.*)$/);
+  if (!match) return value;
+  return (
+    <>
+      <CountUp to={Number(match[1])} />
+      {match[2]}
+    </>
   );
 }

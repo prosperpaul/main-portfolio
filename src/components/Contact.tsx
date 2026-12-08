@@ -3,7 +3,7 @@ import { FaArrowRight, FaEnvelope, FaWhatsapp } from "react-icons/fa6";
 import { site } from "@/data/portfolio";
 import Availability from "./contact/Availability";
 import ContactInteractive from "./contact/ContactInteractive";
-import { Container, SectionHeader } from "./ui";
+import { Container, reveal, SectionHeader } from "./ui";
 
 const cards: { title: string; value: string; href: string; icon: IconType; external?: boolean }[] = [
   { title: "Email", value: site.email, href: `mailto:${site.email}`, icon: FaEnvelope },
@@ -36,35 +36,38 @@ export default function Contact() {
           }
         />
 
-        <ContactInteractive
-          aside={
-            <>
-              <Availability />
-              {cards.map(({ title, value, href, icon: Icon, external }) => (
-                <div
-                  key={title}
-                  className="flex gap-5 rounded-2xl border border-line bg-card p-6 transition-all duration-250 hover:-translate-y-1 hover:border-accent light:shadow-soft"
-                >
-                  <div className="flex size-14 shrink-0 items-center justify-center rounded-xl bg-accent-subtle">
-                    <Icon className="text-xl text-accent" />
+        {/* Revealed as one block: ContactInteractive is a client component that re-mounts its form */}
+        <div {...reveal("up")}>
+          <ContactInteractive
+            aside={
+              <>
+                <Availability />
+                {cards.map(({ title, value, href, icon: Icon, external }) => (
+                  <div
+                    key={title}
+                    className="group flex gap-5 rounded-2xl border border-line bg-card p-6 transition-all duration-300 hover:-translate-y-1 hover:border-accent light:shadow-soft"
+                  >
+                    <div className="flex size-14 shrink-0 items-center justify-center rounded-xl bg-accent-subtle transition-colors duration-300 group-hover:bg-accent">
+                      <Icon className="text-xl text-accent transition-[color,scale] duration-300 group-hover:scale-110 group-hover:text-white" />
+                    </div>
+                    <div className="flex flex-col gap-1">
+                      <h4 className="font-semibold text-ink">{title}</h4>
+                      <p className="text-sm text-ink-soft">{value}</p>
+                      <a
+                        href={href}
+                        {...(external && { target: "_blank", rel: "noopener noreferrer" })}
+                        className="group/link mt-2 inline-flex items-center gap-2 text-sm font-medium text-accent transition-[gap] duration-150 hover:gap-3"
+                      >
+                        Send a Message
+                        <FaArrowRight className="text-xs transition-transform duration-150 group-hover/link:translate-x-1" />
+                      </a>
+                    </div>
                   </div>
-                  <div className="flex flex-col gap-1">
-                    <h4 className="font-semibold text-ink">{title}</h4>
-                    <p className="text-sm text-ink-soft">{value}</p>
-                    <a
-                      href={href}
-                      {...(external && { target: "_blank", rel: "noopener noreferrer" })}
-                      className="group/link mt-2 inline-flex items-center gap-2 text-sm font-medium text-accent transition-[gap] duration-150 hover:gap-3"
-                    >
-                      Send a Message
-                      <FaArrowRight className="text-xs transition-transform duration-150 group-hover/link:translate-x-1" />
-                    </a>
-                  </div>
-                </div>
-              ))}
-            </>
-          }
-        />
+                ))}
+              </>
+            }
+          />
+        </div>
       </Container>
     </section>
   );

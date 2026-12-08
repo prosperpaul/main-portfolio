@@ -17,6 +17,8 @@
   --line-strong: #2b3d66;
   --accent-subtle: rgba(249, 115, 22, 0.1);
   --header-h: 70px;
+  /* Motion: one easing curve for every entrance so the page feels consistent */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 @media (width >= 62.0625rem) {
@@ -73,7 +75,6 @@
   --animate-float-1: float-1 18s ease-in-out infinite;
   --animate-float-2: float-2 22s ease-in-out infinite;
   --animate-float-3: float-3 15s ease-in-out infinite;
-  --animate-card-in: card-in 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
 
   @keyframes blink {
     0%, 100% { opacity: 1; }
@@ -97,11 +98,6 @@
     0%, 100% { transform: translate(0, 0) scale(1); }
     33% { transform: translate(20px, 30px) scale(1.05); }
     66% { transform: translate(-20px, -10px) scale(0.95); }
-  }
-  @keyframes card-in {
-    0% { opacity: 0; transform: translateY(40px) scale(0.95); }
-    60% { opacity: 1; transform: translateY(-5px) scale(1.02); }
-    100% { opacity: 1; transform: translateY(0) scale(1); }
   }
   @keyframes shimmer {
     0% { transform: rotate(45deg) translateX(-150%); }
@@ -223,4 +219,123 @@
   .group:hover .shimmer::before {
     animation: shimmer 0.8s ease forwards;
   }
+}
+
+/* ==================== MOTION ====================
+   Scroll reveals: elements marked data-reveal start hidden and animate in when
+   <MotionEffects /> adds .is-visible. Hidden only when JS runs (the .js class is
+   set in layout.tsx) and the visitor hasn't asked for reduced motion, so the
+   content is never stuck invisible. Animations use `transform`, while Tailwind's
+   hover utilities use the separate `translate`/`scale` properties, so they don't fight. */
+@keyframes reveal-up {
+  from { opacity: 0; transform: translate3d(0, 32px, 0); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes reveal-left {
+  from { opacity: 0; transform: translate3d(-40px, 0, 0); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes reveal-right {
+  from { opacity: 0; transform: translate3d(40px, 0, 0); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes reveal-scale {
+  from { opacity: 0; transform: scale(0.92); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes reveal-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes grow-x {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+@keyframes header-in {
+  from { opacity: 0; transform: translateY(-100%); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes hero-out {
+  to { opacity: 0.1; transform: translateY(90px) scale(0.97); }
+}
+@keyframes scroll-dot {
+  0% { opacity: 0; transform: translateY(0); }
+  30% { opacity: 1; }
+  100% { opacity: 0; transform: translateY(12px); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .js [data-reveal]:not(.is-visible) {
+    opacity: 0;
+  }
+  .js [data-reveal].is-visible {
+    animation: reveal-up 0.9s var(--ease-out-expo) var(--reveal-delay, 0ms) both;
+  }
+  .js [data-reveal="left"].is-visible { animation-name: reveal-left; }
+  .js [data-reveal="right"].is-visible { animation-name: reveal-right; }
+  .js [data-reveal="scale"].is-visible { animation-name: reveal-scale; }
+  .js [data-reveal="fade"].is-visible { animation-name: reveal-fade; }
+
+  /* Accent line under section titles draws itself once the header is revealed */
+  .js .reveal-line { transform: scaleX(0); }
+  .js .is-visible .reveal-line {
+    animation: grow-x 0.9s var(--ease-out-expo) 0.35s both;
+  }
+
+  /* Above-the-fold entrance: pure CSS, plays on first paint (no JS wait) */
+  .hero-in {
+    animation: reveal-up 1s var(--ease-out-expo) var(--reveal-delay, 0ms) both;
+  }
+  .header-in {
+    animation: header-in 0.8s var(--ease-out-expo) both;
+  }
+  .scroll-dot {
+    animation: scroll-dot 1.8s ease-in-out infinite;
+  }
+
+  /* Hero content drifts down and fades as you scroll away (browsers with scroll timelines) */
+  @supports (animation-timeline: scroll()) {
+    .hero-parallax {
+      animation: hero-out linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 90vh;
+    }
+  }
+}
+
+/* Cursor spotlight on cards: <MotionEffects /> sets --mx/--my on [data-spotlight] */
+.spotlight {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    380px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(249, 115, 22, 0.13),
+    transparent 45%
+  );
+  transition: opacity 300ms ease;
+}
+.light .spotlight {
+  background: radial-gradient(
+    380px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(249, 115, 22, 0.08),
+    transparent 45%
+  );
+}
+@media (hover: hover) {
+  [data-spotlight]:hover .spotlight { opacity: 1; }
+}
+
+/* Theme switch: ThemeToggle reveals the new theme in a circle via the View Transitions API */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+.theme-switching,
+.theme-switching * {
+  transition: none !important;
 }
