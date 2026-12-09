@@ -33,13 +33,16 @@ function ProjectCard({ project, number }: { project: Project; number: number }) 
     >
       <Spotlight />
       <div className="reveal-media relative aspect-2/1 overflow-hidden bg-surface">
-        <Image
-          src={project.image}
-          alt={project.alt}
-          fill
-          sizes="(min-width: 1025px) 380px, (min-width: 993px) 50vw, 100vw"
-          className="reveal-zoom object-cover object-top transition-transform duration-500 ease-[cubic-bezier(0.25,0.46,0.45,0.94)] group-hover:scale-108 group-hover:-rotate-[0.5deg]"
-        />
+        {/* Taller than the frame so the screenshot can drift as the page scrolls */}
+        <div className="scroll-parallax absolute inset-x-0 -inset-y-[8%]">
+          <Image
+            src={project.image}
+            alt={project.alt}
+            fill
+            sizes="(min-width: 1025px) 380px, (min-width: 993px) 50vw, 100vw"
+            className="reveal-zoom object-cover object-top transition-transform duration-500 ease-[cubic-bezier(0.25,0.46,0.45,0.94)] group-hover:scale-108 group-hover:-rotate-[0.5deg]"
+          />
+        </div>
         {/* Always visible on small screens; fades in on hover on larger ones */}
         <div className="absolute inset-0 flex items-end justify-center gap-4 bg-linear-to-t from-black/80 to-transparent p-4 md:items-center md:bg-linear-to-t md:from-black/90 md:via-black/40 md:to-black/20 md:p-0 md:opacity-0 md:transition-opacity md:duration-250 md:group-hover:opacity-100">
           <ExternalLink href={project.demo} className={`${overlayBtn} bg-accent hover:bg-accent-dark`}>

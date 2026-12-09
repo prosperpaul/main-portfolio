@@ -2,7 +2,7 @@ import Image from "next/image";
 import { FaGithub, FaLinkedinIn } from "react-icons/fa6";
 import { about, currentRole, site, stats } from "@/data/portfolio";
 import CountUp from "./motion/CountUp";
-import { buttonClass, Container, ExternalLink, reveal, SectionHeader } from "./ui";
+import { buttonClass, Container, ExternalLink, reveal, SectionHeader, Spotlight } from "./ui";
 
 export default function About() {
   return (
@@ -17,13 +17,16 @@ export default function About() {
           >
             <div className="absolute -top-1/2 -left-1/2 z-10 size-full rotate-45 bg-linear-135 from-transparent via-white/10 to-transparent" />
             <div className="relative aspect-3/4 overflow-hidden rounded-xl">
-              <Image
-                src="/assets/prof.me.jpg"
-                alt={site.name}
-                fill
-                sizes="(min-width: 1025px) 480px, 350px"
-                className="reveal-zoom -scale-x-100 object-cover transition-transform duration-700 ease-(--ease-out-expo) group-hover:-scale-x-105 group-hover:scale-y-105"
-              />
+              {/* Taller than the frame so the photo can drift as the page scrolls */}
+              <div className="scroll-parallax absolute inset-x-0 -inset-y-[8%]">
+                <Image
+                  src="/assets/prof.me.jpg"
+                  alt={site.name}
+                  fill
+                  sizes="(min-width: 1025px) 480px, 350px"
+                  className="reveal-zoom -scale-x-100 object-cover transition-transform duration-700 ease-(--ease-out-expo) group-hover:-scale-x-105 group-hover:scale-y-105"
+                />
+              </div>
             </div>
           </div>
 
@@ -33,11 +36,13 @@ export default function About() {
                 <div
                   key={title}
                   {...reveal("scale", i * 100)}
-                  className="group rounded-xl border border-line bg-card p-5 text-center transition-all duration-250 hover:-translate-y-0.5 hover:border-accent light:shadow-soft"
+                  data-spotlight
+                  className="group relative overflow-hidden rounded-xl border border-line bg-card p-5 text-center transition-all duration-300 hover:-translate-y-0.5 hover:border-accent light:shadow-soft"
                 >
-                  <Icon className="mx-auto mb-3 text-xl text-accent transition-transform duration-300 group-hover:scale-125" />
-                  <h4 className="mb-1 font-semibold text-ink">{title}</h4>
-                  <p className="text-sm text-ink-soft">
+                  <Spotlight />
+                  <Icon className="relative mx-auto mb-3 text-xl text-accent transition-transform duration-300 group-hover:scale-125" />
+                  <h4 className="relative mb-1 font-semibold text-ink">{title}</h4>
+                  <p className="relative text-sm text-ink-soft">
                     <StatValue value={value} />
                   </p>
                 </div>

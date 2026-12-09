@@ -10,7 +10,8 @@ const TOUCH_GLOW_MS = 700;
  * Page-wide motion, mounted once. One observer and a few delegated listeners drive everything,
  * so the section components stay server-rendered and only mark elements with data attributes:
  * - data-reveal     animate in when scrolled into view (adds .is-visible; CSS does the rest)
- * - data-spotlight  orange glow follows the mouse, or appears where a finger taps
+ * - data-spotlight  orange glow follows the mouse, or appears where a finger taps; on touch
+ *                   screens the card passing through the middle of the screen lights up
  * - data-tilt       3D lean towards the mouse
  * - data-magnetic   button drifts towards the mouse
  * - data-parallax   background layers inside follow the mouse at different depths
@@ -19,7 +20,9 @@ export default function MotionEffects() {
   useEffect(() => {
     // ---------- Scroll reveals ----------
     const targets = document.querySelectorAll<HTMLElement>("[data-reveal]");
+    const revealAll = () => targets.forEach((el) => el.classList.add("is-visible"));
     let observer: IntersectionObserver | undefined;
+    let focusObserver: IntersectionObserver | undefined;
     if ("IntersectionObserver" in window) {
       observer = new IntersectionObserver(
         (entries) => {
@@ -29,14 +32,38 @@ export default function MotionEffects() {
             observer?.unobserve(entry.target);
           }
         },
-        // Wait until the element is a little way into the viewport. A fixed margin (not a %)
-        // so short elements at the very bottom of the page, like the footer, still trigger.
-        { rootMargin: "0px 0px -48px 0px" },
+        // Start once the element is properly on screen, not at the very bottom edge,
+        // so the animation plays where the visitor is actually looking
+        { rootMargin: "0px 0px -15% 0px" },
       );
       targets.forEach((el) => observer?.observe(el));
+
+      // Touch screens: light up the card crossing the middle of the screen
+      if (window.matchMedia("(hover: none)").matches) {
+        focusObserver = new IntersectionObserver(
+          (entries) => {
+            for (const { target, isIntersecting } of entries) {
+              // Only touch the class when it changes (keeps class attributes as rendered)
+              if (target.classList.contains("is-centered") !== isIntersecting) {
+                target.classList.toggle("is-centered", isIntersecting);
+              }
+            }
+          },
+          { rootMargin: "-42% 0px -42% 0px" },
+        );
+        document.querySelectorAll("[data-spotlight]").forEach((el) => focusObserver?.observe(el));
+      }
     } else {
-      targets.forEach((el) => el.classList.add("is-visible"));
+      revealAll();
     }
+
+    // Short elements at the very end (like the footer) may never get far enough up the screen,
+    // so reveal whatever is left once the bottom of the page is reached
+    const onScroll = () => {
+      const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
+      if (atBottom) revealAll();
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
 
     // ---------- Pointer effects ----------
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -122,6 +149,8 @@ export default function MotionEffects() {
 
     return () => {
       observer?.disconnect();
+      focusObserver?.disconnect();
+      window.removeEventListener("scroll", onScroll);
       cancelAnimationFrame(frame);
       glowTimers.forEach((id) => window.clearTimeout(id));
       document.removeEventListener("pointermove", onPointerMove);

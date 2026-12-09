@@ -3,7 +3,7 @@ import { FaArrowRight, FaEnvelope, FaWhatsapp } from "react-icons/fa6";
 import { site } from "@/data/portfolio";
 import Availability from "./contact/Availability";
 import ContactInteractive from "./contact/ContactInteractive";
-import { Container, reveal, SectionHeader } from "./ui";
+import { Container, reveal, SectionHeader, Spotlight } from "./ui";
 
 const cards: { title: string; value: string; href: string; icon: IconType; external?: boolean }[] = [
   { title: "Email", value: site.email, href: `mailto:${site.email}`, icon: FaEnvelope },
@@ -45,12 +45,14 @@ export default function Contact() {
                 {cards.map(({ title, value, href, icon: Icon, external }) => (
                   <div
                     key={title}
-                    className="group flex gap-5 rounded-2xl border border-line bg-card p-6 transition-all duration-300 hover:-translate-y-1 hover:border-accent light:shadow-soft"
+                    data-spotlight
+                    className="group relative flex gap-5 overflow-hidden rounded-2xl border border-line bg-card p-6 transition-all duration-300 hover:-translate-y-1 hover:border-accent light:shadow-soft"
                   >
-                    <div className="flex size-14 shrink-0 items-center justify-center rounded-xl bg-accent-subtle transition-colors duration-300 group-hover:bg-accent">
+                    <Spotlight />
+                    <div className="relative flex size-14 shrink-0 items-center justify-center rounded-xl bg-accent-subtle transition-colors duration-300 group-hover:bg-accent">
                       <Icon className="text-xl text-accent transition-[color,scale] duration-300 group-hover:scale-110 group-hover:text-white" />
                     </div>
-                    <div className="flex flex-col gap-1">
+                    <div className="relative flex flex-col gap-1">
                       <h4 className="font-semibold text-ink">{title}</h4>
                       <p className="text-sm text-ink-soft">{value}</p>
                       <a
