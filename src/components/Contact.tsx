@@ -52,9 +52,9 @@ export default function Contact() {
                     <div className="relative flex size-14 shrink-0 items-center justify-center rounded-xl bg-accent-subtle transition-colors duration-300 group-hover:bg-accent">
                       <Icon className="text-xl text-accent transition-[color,scale] duration-300 group-hover:scale-110 group-hover:text-white" />
                     </div>
-                    <div className="relative flex flex-col gap-1">
+                    <div className="relative flex min-w-0 flex-col gap-1">
                       <h4 className="font-semibold text-ink">{title}</h4>
-                      <p className="text-sm text-ink-soft">{value}</p>
+                      <p className="text-sm [overflow-wrap:anywhere] text-ink-soft">{value}</p>
                       <a
                         href={href}
                         {...(external && { target: "_blank", rel: "noopener noreferrer" })}

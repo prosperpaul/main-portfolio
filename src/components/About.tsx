@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { FaGithub, FaLinkedinIn } from "react-icons/fa6";
+import { FaGithub, FaLinkedinIn, FaStethoscope } from "react-icons/fa6";
 import { about, currentRole, site, stats } from "@/data/portfolio";
 import CountUp from "./motion/CountUp";
 import { buttonClass, Container, ExternalLink, reveal, SectionHeader, Spotlight } from "./ui";
@@ -37,10 +37,13 @@ export default function About() {
                   {paragraph}
                 </p>
               ))}
-              <p {...reveal("up", 240)} className="inline-flex items-center justify-center gap-2 font-medium text-ink lg:justify-start">
-                <span className="relative flex size-2 shrink-0" aria-hidden>
-                  <span className="absolute inline-flex size-full animate-ping rounded-full bg-accent opacity-60 motion-reduce:hidden" />
-                  <span className="relative inline-flex size-2 rounded-full bg-accent" />
+              {/* Latest work, set apart as a highlight */}
+              <p
+                {...reveal("up", 240)}
+                className="flex items-center gap-3 rounded-xl border border-accent/30 bg-accent-subtle px-4 py-3 text-left font-medium text-ink"
+              >
+                <span aria-hidden className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-accent text-white">
+                  <FaStethoscope />
                 </span>
                 {currentRole}
               </p>

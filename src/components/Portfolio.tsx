@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { FaArrowUpRightFromSquare, FaGithub } from "react-icons/fa6";
+import { FaArrowUpRightFromSquare, FaCircleCheck, FaGithub } from "react-icons/fa6";
 import { projects, type Project } from "@/data/portfolio";
 import { Container, ExternalLink, reveal, SectionHeader, Spotlight } from "./ui";
 
@@ -62,7 +62,15 @@ function ProjectCard({ project, number }: { project: Project; number: number }) 
           {String(number).padStart(2, "0")}
         </span>
         <h3 className="mb-3 text-xl font-bold text-accent">{project.title}</h3>
-        <p className="mb-5 text-sm leading-[1.7] text-ink-soft">{project.description}</p>
+        <p className="mb-4 text-sm leading-[1.7] text-ink-soft">{project.description}</p>
+        <ul className="mb-5 flex flex-col gap-2">
+          {project.highlights.map((point) => (
+            <li key={point} className="flex items-start gap-2.5 text-sm leading-snug text-ink">
+              <FaCircleCheck aria-hidden className="mt-0.5 shrink-0 text-accent transition-transform duration-300 group-hover:scale-110" />
+              {point}
+            </li>
+          ))}
+        </ul>
         <div className="flex flex-wrap gap-2">
           {project.tags.map((tag, i) => (
             <span

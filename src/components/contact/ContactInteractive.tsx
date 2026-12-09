@@ -26,7 +26,7 @@ export default function ContactInteractive({ aside }: { aside: ReactNode }) {
     <>
       <SpeedCheck onFix={handleFix} />
       <div className="grid items-start gap-8 md:grid-cols-[1fr_1.4fr] md:gap-10">
-        <div className="flex flex-col gap-6">{aside}</div>
+        <div className="flex min-w-0 flex-col gap-6">{aside}</div>
         {/* Re-mounts with the new pre-filled values whenever a speed result is sent over */}
         <BriefBuilder key={prefill.id} prefill={prefill.data} />
       </div>

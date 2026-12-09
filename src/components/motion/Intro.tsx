@@ -8,7 +8,8 @@ import { site } from "@/data/portfolio";
 export default function Intro() {
   return (
     <div aria-hidden className="intro">
-      <span className="intro-name font-script text-5xl font-bold text-ink md:text-7xl">{site.name}</span>
+      {/* Scales with the screen so the name never runs wider than a small phone */}
+      <span className="intro-name font-script text-[clamp(2rem,10vw,4.5rem)] font-bold whitespace-nowrap text-ink">{site.name}</span>
       <span className="intro-bar block h-1 w-40 rounded-full bg-linear-to-r from-accent-dark via-accent to-accent-light md:w-56" />
     </div>
   );

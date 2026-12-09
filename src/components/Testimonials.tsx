@@ -1,5 +1,6 @@
 import { FaQuoteLeft } from "react-icons/fa6";
 import { testimonials, type Testimonial } from "@/data/portfolio";
+import TestimonialCarousel from "./TestimonialCarousel";
 import { Container, reveal, SectionHeader, Spotlight } from "./ui";
 
 export default function Testimonials() {
@@ -12,12 +13,13 @@ export default function Testimonials() {
           intro="From founders I’ve built for to engineers I’ve shipped alongside."
         />
 
-        <div className="grid gap-6 md:grid-cols-2">
-          {testimonials.map((t, i) => (
-            <div key={t.name} {...reveal(i % 2 ? "right" : "left", (i % 2) * 120)}>
-              <TestimonialCard testimonial={t} />
-            </div>
-          ))}
+        <div {...reveal("up")}>
+          <TestimonialCarousel
+            labels={testimonials.map((t) => t.name)}
+            slides={testimonials.map((t) => (
+              <TestimonialCard key={t.name} testimonial={t} />
+            ))}
+          />
         </div>
       </Container>
     </section>

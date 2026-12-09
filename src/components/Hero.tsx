@@ -35,12 +35,10 @@ export default function Hero() {
         <div className="mx-auto max-w-[900px]">
           <h1 {...enter(0)} className="split-play mb-6 text-[clamp(2rem,8vw,3rem)] leading-[1.1] font-extrabold tracking-[-0.02em] text-ink md:text-[clamp(2.5rem,8vw,4.5rem)]">
             <SplitText text={`${site.name}:`} />
-            {/* Always two lines tall, so the layout below doesn't jump as the words change */}
-            <span
-              {...enter(350)}
-              className="hero-in flex min-h-[2.2em] items-center justify-center text-[clamp(2.5rem,10vw,4rem)] text-accent md:text-[clamp(3rem,10vw,5.5rem)]"
-            >
-              <span>
+            {/* The title types into a box that grows and shrinks with the text. It stays on one
+                line at every screen size, so there's no empty gap and nothing below it moves. */}
+            <span {...enter(350)} className="hero-in mt-4 flex justify-center">
+              <span className="inline-flex min-w-[1.4em] items-center justify-center rounded-2xl border border-accent/30 bg-accent-subtle px-[0.4em] py-[0.12em] text-[clamp(1.5rem,6.6vw,4.25rem)] whitespace-nowrap text-accent shadow-[0_0_50px_rgba(249,115,22,0.12)] backdrop-blur-sm">
                 <TypingText />
               </span>
             </span>

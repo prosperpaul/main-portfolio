@@ -317,6 +317,10 @@
   from { transform: translate3d(0, -7%, 0); }
   to { transform: translate3d(0, 7%, 0); }
 }
+@keyframes carousel-progress {
+  from { width: 0%; }
+  to { width: 100%; }
+}
 @keyframes marquee {
   to { transform: translate3d(-50%, 0, 0); }
 }
@@ -498,6 +502,11 @@
 .intro-bar {
   transform-origin: left;
   animation: grow-x 0.7s var(--ease-out-expo) 0.3s both;
+}
+
+/* Testimonial carousel: the active dot fills as the autoplay countdown runs */
+.carousel-progress {
+  animation: carousel-progress var(--carousel-ms, 6000ms) linear both;
 }
 
 /* ---------- Tech marquee ---------- */

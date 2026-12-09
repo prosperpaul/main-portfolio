@@ -59,7 +59,7 @@ export const about = [
   "I build responsive, scalable frontends that don’t just look good; they perform. Using React, Next.js, TypeScript, and Tailwind CSS, I turn Figma designs into smooth experiences that work on every device. I also build fullstack projects, including REST API integrations and real-time features.",
 ];
 
-export const currentRole = "Most recently built a telehealth platform at Caretekk.";
+export const currentRole = "Most recently, I built a telehealth platform at Caretekk.";
 
 export const typingWords = [
   "Front-End Developer",
@@ -186,7 +186,10 @@ export const testimonials: Testimonial[] = [
 
 export type Project = {
   title: string;
+  /** One line on the value: what it's for and who it helps */
   description: string;
+  /** Key functionality, shown as a short checklist */
+  highlights: string[];
   image: string;
   alt: string;
   demo: string;
@@ -198,7 +201,12 @@ export const projects: Project[] = [
   {
     title: "Digital Accessories",
     description:
-      "Modern e-commerce platform with dynamic search, real-time cart updates, and Redux state management. Responsive design ensures a seamless shopping experience on any device.",
+      "A storefront for gaming and tech gear that helps shoppers find what they want fast and buy without friction.",
+    highlights: [
+      "Live product search that filters as you type",
+      "Cart that tracks items and quantities in real time",
+      "Mobile-first layout with a slide-out menu",
+    ],
     image: "/assets/ecommers.png",
     alt: "Digital Accessories E-commerce App",
     demo: "https://shop4games.vercel.app/",
@@ -208,17 +216,27 @@ export const projects: Project[] = [
   {
     title: "School Management System",
     description:
-      "A comprehensive school management solution with features for student records, attendance tracking, grade management, and communication between teachers and parents. Built with Next.js, postgres, and supabase.",
+      "Runs a school from one platform, with its own portal for admins, teachers, students and parents.",
+    highlights: [
+      "Teachers mark attendance and enter results online",
+      "Students and parents pay school fees through Paystack",
+      "Parents follow their child's attendance and results",
+    ],
     image: "/assets/Screenshot 2026-05-12 224031.png",
     alt: "School Management System",
     demo: "https://scholaris-pearl.vercel.app",
     source: "https://github.com/prosperpaul/scholaris",
-    tags: ["Next.js", "PostgreSQL", "Supabase"],
+    tags: ["Next.js", "PostgreSQL", "Supabase", "Paystack"],
   },
   {
     title: "HR Dashboard",
     description:
-      "A people-operations platform to run payroll in Naira, approve leave, track attendance, review performance and manage hiring from one dashboard. Features role-based access for Admin, HR, Manager and Employee, with a live demo where you can explore each role without signing up.",
+      "Gives a company's HR team one place to run people operations, and every employee a self-service view of their own records.",
+    highlights: [
+      "Payroll in Naira with monthly pay runs and payslips",
+      "Leave approvals, attendance clock-in and hiring pipeline",
+      "Admin, HR, Manager and Employee roles; try each in the demo",
+    ],
     image: "/assets/hr-dashboard.png",
     alt: "HR Dashboard people operations platform",
     demo: "https://hr-dashboard-six-nu.vercel.app/",
@@ -228,7 +246,12 @@ export const projects: Project[] = [
   {
     title: "Haven Properties",
     description:
-      "A real estate platform for finding verified Nigerian properties in Lagos, Abuja and beyond. Users can browse residences, connect with agents, explore mortgage options, save favourites and list their own property, all wrapped in a warm, modern design with smooth animations.",
+      "Helps people find verified homes in Lagos, Abuja and beyond, and reach the agents behind them.",
+    highlights: [
+      "Browse residences and save favourites",
+      "Explore mortgage options before you commit",
+      "List your own property for sale or rent",
+    ],
     image: "/assets/haven-properties.png",
     alt: "Haven Properties real estate website",
     demo: "https://villa-estate.vercel.app/residences",
@@ -238,21 +261,31 @@ export const projects: Project[] = [
   {
     title: "E-commerce Store",
     description:
-      "A full-stack e-commerce store is a website where people buy and sell products online. It allows customers to browse items, add them to a cart, and complete purchases through secure payment systems. It helps businesses reach more customers while making shopping fast and convenient.",
+      "A complete online store with accounts, a wishlist and working card checkout, ready for a business to sell from.",
+    highlights: [
+      "Search, filter and sort the catalogue; save items for later",
+      "Sign in with email or Google",
+      "Stripe checkout, with orders marked paid automatically",
+    ],
     image: "/assets/online-store.png",
     alt: "Online Store",
     demo: "https://online-store-kappa-eight.vercel.app/",
     source: "https://github.com/prosperpaul/Online-Store",
-    tags: ["Next.js", "Clerk", "Prisma", "Tailwind"],
+    tags: ["Next.js", "Clerk", "Prisma", "Stripe", "Tailwind"],
   },
   {
     title: "Library Management System",
     description:
-      "A library management system is a software application designed to manage and organize the operations of a library. It allows librarians to catalog books, manage user accounts, track borrowed items, and generate reports. It also provides a user-friendly interface for patrons to search for books, reserve them, and view their borrowing history.",
+      "Helps a school library keep track of every book, student and loan in one place, so nothing goes missing.",
+    highlights: [
+      "Issue and return books, with overdue loans flagged",
+      "Dashboard of stock, active loans and overdue items",
+      "Admin and attendant roles with different permissions",
+    ],
     image: "/assets/library.png",
     alt: "Library Management System",
     demo: "https://library-management-system-5.vercel.app/",
     source: "https://github.com/prosperpaul/Library-Management-System",
-    tags: ["Next.js", "Tailwind", "Node.js", "MongoDB", "Express.js"],
+    tags: ["Next.js", "TypeScript", "Node.js", "Express.js", "MongoDB"],
   },
 ];
