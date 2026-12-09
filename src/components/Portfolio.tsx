@@ -11,7 +11,7 @@ export default function Portfolio() {
 
         <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
           {projects.map((project, i) => (
-            <div key={project.title} {...reveal("up", (i % 3) * 110)}>
+            <div key={project.title} {...reveal("up", (i % 3) * 120)}>
               <ProjectCard project={project} number={i + 1} />
             </div>
           ))}
@@ -28,16 +28,17 @@ function ProjectCard({ project, number }: { project: Project; number: number }) 
   return (
     <article
       data-spotlight
+      data-tilt
       className="group relative h-full overflow-hidden rounded-2xl border border-line bg-card transition-all duration-300 ease-(--ease-out-expo) hover:-translate-y-2 hover:border-accent hover:shadow-[0_20px_40px_rgba(0,0,0,0.3),0_0_60px_rgba(249,115,22,0.1)] light:shadow-soft light:hover:shadow-[0_20px_40px_rgba(0,0,0,0.08),0_0_60px_rgba(249,115,22,0.06)]"
     >
       <Spotlight />
-      <div className="relative aspect-2/1 overflow-hidden bg-surface">
+      <div className="reveal-media relative aspect-2/1 overflow-hidden bg-surface">
         <Image
           src={project.image}
           alt={project.alt}
           fill
           sizes="(min-width: 1025px) 380px, (min-width: 993px) 50vw, 100vw"
-          className="object-cover object-top transition-transform duration-500 ease-[cubic-bezier(0.25,0.46,0.45,0.94)] group-hover:scale-108 group-hover:-rotate-[0.5deg]"
+          className="reveal-zoom object-cover object-top transition-transform duration-500 ease-[cubic-bezier(0.25,0.46,0.45,0.94)] group-hover:scale-108 group-hover:-rotate-[0.5deg]"
         />
         {/* Always visible on small screens; fades in on hover on larger ones */}
         <div className="absolute inset-0 flex items-end justify-center gap-4 bg-linear-to-t from-black/80 to-transparent p-4 md:items-center md:bg-linear-to-t md:from-black/90 md:via-black/40 md:to-black/20 md:p-0 md:opacity-0 md:transition-opacity md:duration-250 md:group-hover:opacity-100">

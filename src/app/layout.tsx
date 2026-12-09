@@ -27,9 +27,11 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image", title, description },
 };
 
-// Runs before first paint: applies the saved theme (no dark flash for light-mode users) and
-// adds the "js" class, which lets scroll-reveal content start hidden only when JS can reveal it.
-const themeScript = `document.documentElement.classList.add("js");try{if(localStorage.getItem("portfolio-theme")==="light")document.documentElement.classList.add("light")}catch(e){}`;
+// Runs before first paint:
+// - adds "js", which lets scroll-reveal content start hidden only when JS can reveal it
+// - applies the saved theme, so light-mode users don't see a dark flash
+// - adds "intro-play" on the first visit in a tab (and only if motion is allowed) to show the intro
+const themeScript = `var d=document.documentElement;d.classList.add("js");try{if(localStorage.getItem("portfolio-theme")==="light")d.classList.add("light")}catch(e){}try{if(!sessionStorage.getItem("intro-seen")&&!matchMedia("(prefers-reduced-motion: reduce)").matches){d.classList.add("intro-play");sessionStorage.setItem("intro-seen","1")}}catch(e){}`;
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (

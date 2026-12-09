@@ -12,7 +12,7 @@ export default function About() {
 
         <div className="grid items-center gap-12 text-center max-xs:p-6 lg:grid-cols-[1fr_1.2fr] lg:text-left">
           <div
-            {...reveal("left")}
+            {...reveal("clip")}
             className="group relative mx-auto w-full max-w-[350px] overflow-hidden rounded-2xl bg-linear-135 from-accent to-accent-dark p-1 transition-shadow duration-500 hover:shadow-glow lg:max-w-none"
           >
             <div className="absolute -top-1/2 -left-1/2 z-10 size-full rotate-45 bg-linear-135 from-transparent via-white/10 to-transparent" />
@@ -22,7 +22,7 @@ export default function About() {
                 alt={site.name}
                 fill
                 sizes="(min-width: 1025px) 480px, 350px"
-                className="-scale-x-100 object-cover transition-transform duration-700 ease-(--ease-out-expo) group-hover:-scale-x-105 group-hover:scale-y-105"
+                className="reveal-zoom -scale-x-100 object-cover transition-transform duration-700 ease-(--ease-out-expo) group-hover:-scale-x-105 group-hover:scale-y-105"
               />
             </div>
           </div>
@@ -32,7 +32,7 @@ export default function About() {
               {stats.map(({ title, value, icon: Icon }, i) => (
                 <div
                   key={title}
-                  {...reveal("scale", i * 90)}
+                  {...reveal("scale", i * 100)}
                   className="group rounded-xl border border-line bg-card p-5 text-center transition-all duration-250 hover:-translate-y-0.5 hover:border-accent light:shadow-soft"
                 >
                   <Icon className="mx-auto mb-3 text-xl text-accent transition-transform duration-300 group-hover:scale-125" />
@@ -46,7 +46,7 @@ export default function About() {
 
             <div className="flex flex-col gap-4">
               {about.map((paragraph, i) => (
-                <p key={paragraph} {...reveal("up", 100 + i * 100)} className="leading-[1.8] text-ink-soft">
+                <p key={paragraph} {...reveal("blur", 100 + i * 120)} className="leading-[1.8] text-ink-soft">
                   {paragraph}
                 </p>
               ))}

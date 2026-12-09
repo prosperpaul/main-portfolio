@@ -13,6 +13,23 @@ import {
   FaUserTie,
   FaXTwitter,
 } from "react-icons/fa6";
+import {
+  SiClerk,
+  SiExpress,
+  SiFigma,
+  SiFramer,
+  SiJavascript,
+  SiMongodb,
+  SiNextdotjs,
+  SiNodedotjs,
+  SiPostgresql,
+  SiPrisma,
+  SiReact,
+  SiRedux,
+  SiSupabase,
+  SiTailwindcss,
+  SiTypescript,
+} from "react-icons/si";
 
 export const site = {
   name: "Chiamaka Prosper",
@@ -58,6 +75,25 @@ export const socials: SocialLink[] = [
   { href: site.linkedin, label: "LinkedIn", icon: FaLinkedinIn },
   { href: site.twitter, label: "Twitter", icon: FaXTwitter },
   { href: site.facebook, label: "Facebook", icon: FaFacebookF },
+];
+
+/** Scrolling ticker under the hero. Drawn from the projects' tags and the About text. */
+export const techStack: { label: string; icon: IconType }[] = [
+  { label: "React", icon: SiReact },
+  { label: "Next.js", icon: SiNextdotjs },
+  { label: "TypeScript", icon: SiTypescript },
+  { label: "JavaScript", icon: SiJavascript },
+  { label: "Tailwind CSS", icon: SiTailwindcss },
+  { label: "Redux", icon: SiRedux },
+  { label: "Framer Motion", icon: SiFramer },
+  { label: "Node.js", icon: SiNodedotjs },
+  { label: "Express.js", icon: SiExpress },
+  { label: "PostgreSQL", icon: SiPostgresql },
+  { label: "MongoDB", icon: SiMongodb },
+  { label: "Prisma", icon: SiPrisma },
+  { label: "Supabase", icon: SiSupabase },
+  { label: "Clerk", icon: SiClerk },
+  { label: "Figma", icon: SiFigma },
 ];
 
 export type Stat = { title: string; value: string; icon: IconType };

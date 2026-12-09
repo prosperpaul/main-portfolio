@@ -14,7 +14,7 @@ export default function Testimonials() {
 
         <div className="grid gap-6 md:grid-cols-2">
           {testimonials.map((t, i) => (
-            <div key={t.name} {...reveal("up", (i % 2) * 120)}>
+            <div key={t.name} {...reveal(i % 2 ? "right" : "left", (i % 2) * 120)}>
               <TestimonialCard testimonial={t} />
             </div>
           ))}
