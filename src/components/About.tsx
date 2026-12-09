@@ -31,11 +31,26 @@ export default function About() {
           </div>
 
           <div className="flex flex-col gap-6">
+            <div className="flex flex-col gap-4">
+              {about.map((paragraph, i) => (
+                <p key={paragraph} {...reveal("blur", i * 120)} className="leading-[1.8] text-ink-soft">
+                  {paragraph}
+                </p>
+              ))}
+              <p {...reveal("up", 240)} className="inline-flex items-center justify-center gap-2 font-medium text-ink lg:justify-start">
+                <span className="relative flex size-2 shrink-0" aria-hidden>
+                  <span className="absolute inline-flex size-full animate-ping rounded-full bg-accent opacity-60 motion-reduce:hidden" />
+                  <span className="relative inline-flex size-2 rounded-full bg-accent" />
+                </span>
+                {currentRole}
+              </p>
+            </div>
+
             <div className="grid grid-cols-2 gap-4">
               {stats.map(({ title, value, icon: Icon }, i) => (
                 <div
                   key={title}
-                  {...reveal("scale", i * 100)}
+                  {...reveal("scale", i * 90)}
                   data-spotlight
                   className="group relative overflow-hidden rounded-xl border border-line bg-card p-5 text-center transition-all duration-300 hover:-translate-y-0.5 hover:border-accent light:shadow-soft"
                 >
@@ -47,21 +62,6 @@ export default function About() {
                   </p>
                 </div>
               ))}
-            </div>
-
-            <div className="flex flex-col gap-4">
-              {about.map((paragraph, i) => (
-                <p key={paragraph} {...reveal("blur", 100 + i * 120)} className="leading-[1.8] text-ink-soft">
-                  {paragraph}
-                </p>
-              ))}
-              <p {...reveal("up", 300)} className="inline-flex items-center justify-center gap-2 font-medium text-ink lg:justify-start">
-                <span className="relative flex size-2 shrink-0" aria-hidden>
-                  <span className="absolute inline-flex size-full animate-ping rounded-full bg-accent opacity-60 motion-reduce:hidden" />
-                  <span className="relative inline-flex size-2 rounded-full bg-accent" />
-                </span>
-                {currentRole}
-              </p>
             </div>
 
             <div {...reveal("up", 400)} className="flex flex-wrap justify-center gap-4 lg:justify-start">
