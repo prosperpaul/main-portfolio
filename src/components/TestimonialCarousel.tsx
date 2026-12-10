@@ -6,7 +6,8 @@ import { FaArrowLeft, FaArrowRight, FaPause, FaPlay } from "react-icons/fa6";
 const AUTOPLAY_MS = 6000;
 
 /**
- * Swipeable testimonial carousel. One card (with a peek at the next) on phones, two on desktop.
+ * Swipeable testimonial carousel. One card (with a peek at the next) on phones, two on tablets,
+ * three on desktop.
  * Built on native scroll-snap, so touch swiping feels like the rest of the phone.
  * Autoplays, but pauses on hover, focus, touch, when off screen, or with the pause button,
  * and never autoplays for visitors who prefer reduced motion.
@@ -134,7 +135,7 @@ export default function TestimonialCarousel({ slides, labels }: { slides: ReactN
               aria-roledescription="slide"
               aria-label={`${i + 1} of ${slides.length}: ${labels[i]}`}
               // Only fade the slides out of front: scaling them would shift where the scroll snaps
-              className={`shrink-0 basis-[88%] snap-start transition-opacity duration-500 ease-(--ease-out-expo) md:basis-[calc((100%-1.5rem)/2)] ${
+              className={`shrink-0 basis-[85%] snap-start transition-opacity duration-500 ease-(--ease-out-expo) md:basis-[calc((100%-1.5rem)/2)] lg:basis-[calc((100%-3rem)/3)] ${
                 inFront ? "opacity-100" : "opacity-40"
               }`}
             >
