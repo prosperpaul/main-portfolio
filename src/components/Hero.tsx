@@ -1,4 +1,5 @@
 import type { CSSProperties } from "react";
+import Link from "next/link";
 import { site, socials, tagline } from "@/data/portfolio";
 import TypingText from "./TypingText";
 import { buttonClass, Container, ExternalLink, SplitText } from "./ui";
@@ -49,9 +50,9 @@ export default function Hero() {
           </p>
 
           <div {...enter(650)} className="hero-in mx-auto flex w-full max-w-[300px] flex-col items-center justify-center gap-4 md:max-w-none md:flex-row">
-            <a href="#portfolio" data-magnetic className={buttonClass("primary", "w-full px-8 py-4 text-base md:w-auto")}>
+            <Link href="/projects" data-magnetic className={buttonClass("primary", "w-full px-8 py-4 text-base md:w-auto")}>
               View My Work
-            </a>
+            </Link>
             <ExternalLink href={site.cv} data-magnetic className={buttonClass("outline", "w-full px-8 py-4 text-base md:w-auto")}>
               Download CV
             </ExternalLink>
@@ -79,8 +80,8 @@ export default function Hero() {
       {/* Scroll cue (fades away as soon as scrolling starts) */}
       <div className="scroll-cue absolute bottom-8 left-1/2 z-10 hidden -translate-x-1/2 md:[@media(min-height:820px)]:block">
         <a
-          href="#about"
-          aria-label="Scroll to About"
+          href="#portfolio"
+          aria-label="Scroll to featured projects"
           {...enter(1300)}
           className="hero-in group flex flex-col items-center gap-2 text-xs font-medium tracking-[0.2em] text-ink-muted uppercase transition-colors hover:text-accent"
         >

@@ -1,30 +1,13 @@
 import Image from "next/image";
-import { FaArrowUpRightFromSquare, FaCircleCheck, FaGithub } from "react-icons/fa6";
-import { projects, type Project } from "@/data/portfolio";
-import { Container, ExternalLink, reveal, SectionHeader, Spotlight } from "./ui";
-
-export default function Portfolio() {
-  return (
-    <section id="portfolio" className="bg-page py-16 md:py-24">
-      <Container>
-        <SectionHeader label="My Recent Work" title="Portfolio" />
-
-        <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {projects.map((project, i) => (
-            <div key={project.title} {...reveal("up", (i % 3) * 120)}>
-              <ProjectCard project={project} number={i + 1} />
-            </div>
-          ))}
-        </div>
-      </Container>
-    </section>
-  );
-}
+import Link from "next/link";
+import { FaArrowRight, FaArrowUpRightFromSquare, FaCircleCheck, FaGithub } from "react-icons/fa6";
+import type { Project } from "@/data/portfolio";
+import { ExternalLink, Spotlight } from "./ui";
 
 const overlayBtn =
   "inline-flex items-center gap-2 rounded-lg px-4 py-2 text-xs font-medium text-white transition-all duration-150 hover:-translate-y-0.5 md:translate-y-5 md:px-5 md:py-3 md:text-sm md:opacity-0 md:group-hover:translate-y-0 md:group-hover:opacity-100";
 
-function ProjectCard({ project, number }: { project: Project; number: number }) {
+export default function ProjectCard({ project, number }: { project: Project; number: number }) {
   return (
     <article
       data-spotlight
@@ -61,7 +44,11 @@ function ProjectCard({ project, number }: { project: Project; number: number }) 
         <span className="mb-2 block text-xs font-semibold tracking-[0.1em] text-accent">
           {String(number).padStart(2, "0")}
         </span>
-        <h3 className="mb-3 text-xl font-bold text-accent">{project.title}</h3>
+        <h3 className="mb-3 text-xl font-bold text-accent">
+          <Link href={`/projects/${project.slug}`} className="hover:underline">
+            {project.title}
+          </Link>
+        </h3>
         <p className="mb-4 text-sm leading-[1.7] text-ink-soft">{project.description}</p>
         <ul className="mb-5 flex flex-col gap-2">
           {project.highlights.map((point) => (
@@ -82,6 +69,13 @@ function ProjectCard({ project, number }: { project: Project; number: number }) 
             </span>
           ))}
         </div>
+        <Link
+          href={`/projects/${project.slug}`}
+          aria-label={`View project: ${project.title}`}
+          className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-accent transition-[gap] duration-200 hover:gap-3"
+        >
+          View project <FaArrowRight className="text-xs" />
+        </Link>
       </div>
     </article>
   );

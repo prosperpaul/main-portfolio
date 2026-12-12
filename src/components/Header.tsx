@@ -1,30 +1,24 @@
 "use client";
 
-import { useEffect, useRef, useState, type MouseEvent } from "react";
+import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { FaLeaf, FaPhone, FaXmark } from "react-icons/fa6";
 import { navLinks, site } from "@/data/portfolio";
 import ThemeToggle from "./ThemeToggle";
-import { Container, ExternalLink } from "./ui";
+import { Container } from "./ui";
 
 export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const [activeId, setActiveId] = useState<string | null>(null);
+  const pathname = usePathname();
   const progressRef = useRef<HTMLSpanElement>(null);
 
-  // Header background, active section highlighting and the reading-progress bar
+  // Header background and the reading-progress bar (measured again on every page)
   useEffect(() => {
-    const sections = Array.from(document.querySelectorAll<HTMLElement>("section[id]"));
-    const header = document.getElementById("header");
-
     const onScroll = () => {
       const y = window.scrollY;
       setScrolled(y > 50);
-      const headerHeight = header?.offsetHeight ?? 0;
-      for (const section of sections) {
-        const top = section.offsetTop - headerHeight - 100;
-        if (y >= top && y < top + section.offsetHeight) setActiveId(section.id);
-      }
       // Written straight to the DOM so scrolling doesn't re-render the header
       const max = document.documentElement.scrollHeight - window.innerHeight;
       if (progressRef.current) progressRef.current.style.transform = `scaleX(${max > 0 ? y / max : 0})`;
@@ -33,7 +27,7 @@ export default function Header() {
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+  }, [pathname]);
 
   // Lock page scroll and allow Escape while the mobile menu is open
   useEffect(() => {
@@ -46,13 +40,6 @@ export default function Header() {
       document.removeEventListener("keydown", onKey);
     };
   }, [menuOpen]);
-
-  const handleNavClick = (e: MouseEvent<HTMLAnchorElement>, href: string) => {
-    e.preventDefault();
-    setMenuOpen(false);
-    document.body.style.overflow = "";
-    document.querySelector(href)?.scrollIntoView({ behavior: "smooth", block: "start" });
-  };
 
   return (
     <>
@@ -79,12 +66,13 @@ export default function Header() {
           className="absolute -bottom-px left-0 h-0.5 w-full origin-left bg-linear-to-r from-accent-dark via-accent to-accent-light"
         />
         <Container className="flex h-full items-center justify-between">
-          <ExternalLink
-            href={site.linkedin}
+          <Link
+            href="/"
+            aria-label={`${site.name}, home`}
             className="font-script text-2xl font-bold whitespace-nowrap text-ink transition-colors hover:text-accent xs:text-3xl"
           >
             {site.name}
-          </ExternalLink>
+          </Link>
 
           <nav
             id="nav-menu"
@@ -92,9 +80,10 @@ export default function Header() {
               menuOpen ? "max-md:right-0" : "max-md:-right-full"
             }`}
           >
-            <ul className="flex items-center gap-8 max-md:flex-col max-md:items-start max-md:gap-6">
+            <ul className="flex items-center gap-4 lg:gap-6 max-md:flex-col max-md:items-start max-md:gap-6">
               {navLinks.map(({ href, label }, i) => {
-                const active = activeId === href.slice(1);
+                // A project's page counts as part of Projects
+                const active = pathname === href || (href !== "/" && pathname.startsWith(`${href}/`));
                 return (
                   <li
                     key={href}
@@ -104,16 +93,16 @@ export default function Header() {
                       menuOpen ? "max-md:translate-x-0 max-md:opacity-100" : "max-md:translate-x-8 max-md:opacity-0"
                     }`}
                   >
-                    <a
+                    <Link
                       href={href}
-                      onClick={(e) => handleNavClick(e, href)}
-                      aria-current={active ? "location" : undefined}
+                      onClick={() => setMenuOpen(false)}
+                      aria-current={active ? "page" : undefined}
                       className={`relative rounded-lg px-4 py-2 text-lg font-medium transition-all duration-250 after:absolute after:bottom-0 after:left-1/2 after:h-0.5 after:-translate-x-1/2 after:rounded-full after:bg-accent after:transition-[width] after:duration-300 after:ease-(--ease-out-expo) hover:bg-accent-subtle hover:text-accent md:text-base ${
                         active ? "font-semibold text-accent after:w-5" : "text-ink-soft after:w-0"
                       }`}
                     >
                       {label}
-                    </a>
+                    </Link>
                   </li>
                 );
               })}

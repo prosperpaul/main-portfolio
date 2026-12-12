@@ -1,13 +1,14 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useLayoutEffect, useRef } from "react";
+import { usePathname } from "next/navigation";
 
 const TILT_DEGREES = 7; // max lean of [data-tilt] cards
 const MAGNET_PULL = 0.3; // how far [data-magnetic] buttons follow the cursor (0..1)
 const TOUCH_GLOW_MS = 700;
 
 /**
- * Page-wide motion, mounted once. One observer and a few delegated listeners drive everything,
+ * Page-wide motion, mounted once in the layout and set up again on every page change. One observer and a few delegated listeners drive everything,
  * so the section components stay server-rendered and only mark elements with data attributes:
  * - data-reveal     animate in when scrolled into view (adds .is-visible; CSS does the rest)
  * - data-spotlight  orange glow follows the mouse, or appears where a finger taps; on touch
@@ -17,6 +18,15 @@ const TOUCH_GLOW_MS = 700;
  * - data-parallax   background layers inside follow the mouse at different depths
  */
 export default function MotionEffects() {
+  const pathname = usePathname();
+  const firstPath = useRef(pathname);
+
+  // The intro only belongs to the first page seen. After that, coming back to the hero
+  // shouldn't wait for a curtain that isn't there.
+  useLayoutEffect(() => {
+    if (pathname !== firstPath.current) document.documentElement.classList.remove("intro-play");
+  }, [pathname]);
+
   useEffect(() => {
     // ---------- Scroll reveals ----------
     const targets = document.querySelectorAll<HTMLElement>("[data-reveal]");
@@ -64,6 +74,8 @@ export default function MotionEffects() {
       if (atBottom) revealAll();
     };
     window.addEventListener("scroll", onScroll, { passive: true });
+    // Pages short enough to fit on one screen never scroll, so check once as well
+    const firstCheck = requestAnimationFrame(onScroll);
 
     // ---------- Pointer effects ----------
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -152,12 +164,13 @@ export default function MotionEffects() {
       focusObserver?.disconnect();
       window.removeEventListener("scroll", onScroll);
       cancelAnimationFrame(frame);
+      cancelAnimationFrame(firstCheck);
       glowTimers.forEach((id) => window.clearTimeout(id));
       document.removeEventListener("pointermove", onPointerMove);
       document.removeEventListener("pointerout", onPointerOut);
       document.removeEventListener("pointerdown", onPointerDown);
     };
-  }, []);
+  }, [pathname]);
 
   return null;
 }

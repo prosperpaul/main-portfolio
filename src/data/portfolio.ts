@@ -45,10 +45,11 @@ export const site = {
 } as const;
 
 export const navLinks = [
-  { href: "#about", label: "About" },
-  { href: "#services", label: "Services" },
-  { href: "#portfolio", label: "Portfolio" },
-  { href: "#contact", label: "Contact" },
+  { href: "/", label: "Home" },
+  { href: "/about", label: "About" },
+  { href: "/services", label: "Services" },
+  { href: "/projects", label: "Projects" },
+  { href: "/contact", label: "Contact" },
 ] as const;
 
 export const tagline =
@@ -185,50 +186,61 @@ export const testimonials: Testimonial[] = [
 ];
 
 export type Project = {
+  /** Address of the project's page: /projects/<slug> */
+  slug: string;
+  /** Shown on the home page */
+  featured?: boolean;
   title: string;
   /** One line on the value: what it's for and who it helps */
   description: string;
-  /** Key functionality, shown as a short checklist */
+  /** Key functionality, shown as a short checklist on the card */
   highlights: string[];
   image: string;
   alt: string;
   demo: string;
   source: string;
   tags: string[];
+  /** Paragraphs for the project's own page */
+  overview: string[];
+  /** Full feature list for the project's own page */
+  features: string[];
 };
 
+/** To add a project: put a screenshot in public/assets and copy one of these entries.
+ *  Its card, page and sitemap entry are created automatically. */
 export const projects: Project[] = [
   {
-    title: "Digital Accessories",
+    slug: "pos-records",
+    featured: true,
+    title: "POS Records",
     description:
-      "A storefront for gaming and tech gear that helps shoppers find what they want fast and buy without friction.",
+      "A notebook app for POS agents that shows their real profit each day and catches any missing money, even with no internet.",
     highlights: [
-      "Live product search that filters as you type",
-      "Cart that tracks items and quantities in real time",
-      "Mobile-first layout with a slide-out menu",
+      "Works offline and installs on a phone like an app",
+      "Counts cash and every machine, and flags shortages",
+      "Owners see their attendants' records live",
     ],
-    image: "/assets/ecommers.png",
-    alt: "Digital Accessories E-commerce App",
-    demo: "https://shop4games.vercel.app/",
-    source: "https://github.com/prosperpaul/online-shop",
-    tags: ["React", "Redux", "Tailwind"],
+    image: "/assets/pos-records.jpg",
+    alt: "POS Records welcome screen with Kobo, its POS machine mascot",
+    demo: "https://pos-records.vercel.app/",
+    source: "https://github.com/prosperpaul/pos-records",
+    tags: ["React", "Firebase", "Dexie", "PWA", "Vite"],
+    overview: [
+      "POS agents handle cash and several machines at once, so it's hard to know at the end of the day whether the money is right. POS Records covers the whole day: enter the opening figures, log each transaction, then close and count.",
+      "Every record is saved on the phone first and backed up when there's a connection, so the app keeps working offline. It can be used with no account at all, or by an owner and their attendants together.",
+    ],
+    features: [
+      "Start day, log transactions and close day, with profit worked out for you",
+      "Expected against counted money, for cash and for each machine",
+      "Overnight changes flagged when opening figures don't match the last close",
+      "Owners invite attendants with a join code and see their work live",
+      "Edits and deletions are kept in a history, so records can be checked",
+      "Sign in with a phone number and 6-digit PIN",
+    ],
   },
   {
-    title: "School Management System",
-    description:
-      "Runs a school from one platform, with its own portal for admins, teachers, students and parents.",
-    highlights: [
-      "Teachers mark attendance and enter results online",
-      "Students and parents pay school fees through Paystack",
-      "Parents follow their child's attendance and results",
-    ],
-    image: "/assets/Screenshot 2026-05-12 224031.png",
-    alt: "School Management System",
-    demo: "https://scholaris-pearl.vercel.app",
-    source: "https://github.com/prosperpaul/scholaris",
-    tags: ["Next.js", "PostgreSQL", "Supabase", "Paystack"],
-  },
-  {
+    slug: "hr-dashboard",
+    featured: true,
     title: "HR Dashboard",
     description:
       "Gives a company's HR team one place to run people operations, and every employee a self-service view of their own records.",
@@ -242,23 +254,104 @@ export const projects: Project[] = [
     demo: "https://hr-dashboard-six-nu.vercel.app/",
     source: "https://github.com/prosperpaul/hr-dashboard",
     tags: ["Next.js", "TypeScript", "Prisma", "NextAuth", "Tailwind"],
-  },
-  {
-    title: "Haven Properties",
-    description:
-      "Helps people find verified homes in Lagos, Abuja and beyond, and reach the agents behind them.",
-    highlights: [
-      "Browse residences and save favourites",
-      "Explore mortgage options before you commit",
-      "List your own property for sale or rent",
+    overview: [
+      "HR Dashboard brings a company's people operations into one app: staff records, leave, attendance, performance, recruitment and payroll.",
+      "Access is checked on the server from a single permissions file, and a person's role is read from the database on every request. Anyone can try each role from the demo in one click; the sample data resets every night.",
     ],
-    image: "/assets/haven-properties.png",
-    alt: "Haven Properties real estate website",
-    demo: "https://villa-estate.vercel.app/residences",
-    source: "https://github.com/prosperpaul/villa-estate",
-    tags: ["Next.js", "TypeScript", "NextAuth", "Framer Motion", "Tailwind"],
+    features: [
+      "People, leave, attendance, performance, recruitment and payroll in one place",
+      "Payroll in Naira with monthly pay runs and payslips",
+      "Admin, HR, Manager and Employee roles, each with its own view",
+      "Login attempts are rate-limited",
+      "Light and dark themes, with a tab bar on phones",
+      "Automated tests run with Vitest and GitHub Actions",
+    ],
   },
   {
+    slug: "school-management-system",
+    featured: true,
+    title: "School Management System",
+    description:
+      "Runs a school from one platform, with its own portal for admins, teachers, students and parents.",
+    highlights: [
+      "Teachers mark attendance and enter results online",
+      "Students and parents pay school fees through Paystack",
+      "Parents follow their child's attendance and results",
+    ],
+    image: "/assets/Screenshot 2026-05-12 224031.png",
+    alt: "School Management System",
+    demo: "https://scholaris-pearl.vercel.app",
+    source: "https://github.com/prosperpaul/scholaris",
+    tags: ["Next.js", "PostgreSQL", "Supabase", "Paystack"],
+    overview: [
+      "Scholaris runs a school from one platform. Admins, teachers, students and parents each get a portal with only what they need.",
+      "It's built on Supabase, with row-level security protecting the records. Fees are paid through Paystack, which runs in test mode in the demo.",
+    ],
+    features: [
+      "Admins manage students, teachers, classes, subjects, fees and the timetable",
+      "Teachers mark attendance and enter results",
+      "Students see attendance, results and their timetable, and pay fees",
+      "Parents follow their child's progress and pay fees",
+    ],
+  },
+  {
+    slug: "afriwear",
+    title: "AfriWear",
+    description:
+      "A marketplace for African traditional wear, where every piece is sold with the cultural story behind it.",
+    highlights: [
+      "Shop by region, with search and filters",
+      "Cart, checkout and customer accounts",
+      "A page for artisans who want to sell",
+    ],
+    image: "/assets/afriwear.jpg",
+    alt: "AfriWear marketplace home page",
+    demo: "https://afriwear-delta.vercel.app/",
+    source: "https://github.com/prosperpaul/afriwear",
+    tags: ["Next.js", "TypeScript", "Redux", "Supabase", "Tailwind"],
+    overview: [
+      "AfriWear is a marketplace for African traditional wear that I founded and lead the development of. It aims to preserve African heritage, support local artisans and make cultural fashion as easy to buy as any global brand.",
+      "This is the first version of the storefront. Online payment through Paystack, vendor dashboards and logistics are planned for later phases.",
+    ],
+    features: [
+      "Catalogue that can be searched and filtered",
+      "Shop by African region",
+      "Stories behind the garments",
+      "Cart and checkout pages",
+      "Customer accounts with saved addresses and orders",
+      "Seller page with an earnings calculator and application form",
+    ],
+  },
+  {
+    slug: "social-storefront",
+    title: "Social Storefront",
+    description:
+      "Gives Instagram and WhatsApp sellers their own shop page, so they stop retyping the same prices all day.",
+    highlights: [
+      "Buyers tap an item and WhatsApp opens with the order written",
+      "Every order builds the seller's customer list",
+      "Waitlist for sold-out items",
+    ],
+    image: "/assets/social-storefront.jpg",
+    alt: "Social Storefront landing page",
+    demo: "https://store-front-lime.vercel.app/",
+    source: "https://github.com/prosperpaul/store-front",
+    tags: ["Next.js", "TypeScript", "Supabase", "Tailwind"],
+    overview: [
+      "Many sellers on Instagram and WhatsApp answer the same price question all day and have no record of who bought from them. Social Storefront gives each one a public shop page: post an item once and share the link.",
+      "When a buyer orders, WhatsApp opens with the message already typed, and their details join the seller's customer list for the next time new stock arrives.",
+    ],
+    features: [
+      "A public shop page for every seller",
+      "Product management with photo upload",
+      "WhatsApp orders written automatically",
+      "Returning buyers reorder in a single tap",
+      "“Notify me” waitlist on sold items",
+      "Message drafts for new stock, with opt-outs respected",
+    ],
+  },
+  {
+    slug: "ecommerce-store",
     title: "E-commerce Store",
     description:
       "A complete online store with accounts, a wishlist and working card checkout, ready for a business to sell from.",
@@ -272,8 +365,20 @@ export const projects: Project[] = [
     demo: "https://online-store-kappa-eight.vercel.app/",
     source: "https://github.com/prosperpaul/Online-Store",
     tags: ["Next.js", "Clerk", "Prisma", "Stripe", "Tailwind"],
+    overview: [
+      "A complete online shop, from browsing to payment. Shoppers can filter and sort the catalogue, save favourites, pay by card and look back at their orders.",
+      "Stripe confirms each payment to the store directly, which moves the order from pending to paid. Checkout runs in Stripe's test mode, so the demo is safe to try.",
+    ],
+    features: [
+      "Search, filter and sort the catalogue",
+      "Cart and wishlist",
+      "Email or Google sign-in with Clerk",
+      "Stripe checkout with automatic payment confirmation",
+      "“My Orders” page for past purchases",
+    ],
   },
   {
+    slug: "library-management-system",
     title: "Library Management System",
     description:
       "Helps a school library keep track of every book, student and loan in one place, so nothing goes missing.",
@@ -287,5 +392,119 @@ export const projects: Project[] = [
     demo: "https://library-management-system-5.vercel.app/",
     source: "https://github.com/prosperpaul/Library-Management-System",
     tags: ["Next.js", "TypeScript", "Node.js", "Express.js", "MongoDB"],
+    overview: [
+      "LibraryOS keeps a school library's books, authors, students and loans in one system, so staff always know what's on the shelf and what's overdue.",
+      "The interface is built with Next.js on top of an Express and MongoDB API, with secure sign-in for staff.",
+    ],
+    features: [
+      "Records for books, authors, students and attendants",
+      "Issue and return books, with overdue loans flagged",
+      "Dashboard of stock, active loans and overdue items",
+      "Admin role with full control and a read-only attendant role",
+    ],
+  },
+  {
+    slug: "haven-properties",
+    title: "Haven Properties",
+    description:
+      "Helps people find verified homes in Lagos, Abuja and beyond, and reach the agents behind them.",
+    highlights: [
+      "Browse residences and save favourites",
+      "Explore mortgage options before you commit",
+      "List your own property for sale or rent",
+    ],
+    image: "/assets/haven-properties.png",
+    alt: "Haven Properties real estate website",
+    demo: "https://villa-estate.vercel.app/residences",
+    source: "https://github.com/prosperpaul/villa-estate",
+    tags: ["Next.js", "TypeScript", "NextAuth", "Framer Motion", "Tailwind"],
+    overview: [
+      "Haven Properties is a real estate site that helps people find verified homes in Lagos, Abuja and beyond, and reach the agents behind them.",
+      "It's designed to feel calm and premium, with motion that guides visitors from browsing to getting in touch.",
+    ],
+    features: [
+      "Browse residences and save favourites",
+      "Meet the agents behind each home",
+      "Explore mortgage options",
+      "List your own property for sale or rent",
+    ],
+  },
+  {
+    slug: "digital-accessories",
+    title: "Digital Accessories",
+    description:
+      "A storefront for gaming and tech gear that helps shoppers find what they want fast and buy without friction.",
+    highlights: [
+      "Live product search that filters as you type",
+      "Cart that tracks items and quantities in real time",
+      "Mobile-first layout with a slide-out menu",
+    ],
+    image: "/assets/ecommers.png",
+    alt: "Digital Accessories E-commerce App",
+    demo: "https://shop4games.vercel.app/",
+    source: "https://github.com/prosperpaul/online-shop",
+    tags: ["React", "Redux", "Tailwind"],
+    overview: [
+      "A storefront for gaming and tech gear, built to get shoppers from search to cart quickly.",
+      "The cart is managed with Redux Toolkit, so quantities and totals stay in step across the whole app.",
+    ],
+    features: [
+      "Live product search that filters as you type",
+      "Cart that tracks items and quantities in real time",
+      "User account dropdown",
+      "Mobile-first layout with a slide-out menu",
+    ],
+  },
+];
+
+export type SmallProject = { title: string; description: string; tags: string[]; demo?: string; source: string };
+
+/** Smaller builds, listed as compact rows under the main projects. */
+export const moreProjects: SmallProject[] = [
+  {
+    title: "Task Manager",
+    description: "Add, edit and filter tasks by status and priority, with progress stats. Saved in the browser.",
+    tags: ["React", "Zustand", "Tailwind"],
+    demo: "https://task-managing-app-alpha.vercel.app",
+    source: "https://github.com/prosperpaul/Task-Managing-app",
+  },
+  {
+    title: "TaskFlow",
+    description: "Team productivity dashboard fed by an API, with search, filters by person and dark mode.",
+    tags: ["React", "TypeScript", "Redux"],
+    source: "https://github.com/prosperpaul/taskflow",
+  },
+  {
+    title: "MDF Hospital",
+    description: "Hospital website with departments, doctors and appointment booking.",
+    tags: ["React", "TypeScript", "Zustand"],
+    source: "https://github.com/prosperpaul/MDF-Website",
+  },
+  {
+    title: "Library API",
+    description: "REST API for a school library: books, loans, overdue tracking and secure sign-in.",
+    tags: ["Node.js", "Express.js", "MongoDB"],
+    source: "https://github.com/prosperpaul/library-system",
+  },
+  {
+    title: "Synproxi",
+    description: "Landing page for a tech training community, with courses and community links.",
+    tags: ["HTML", "CSS"],
+    demo: "https://synproxi-website.vercel.app",
+    source: "https://github.com/prosperpaul/Synproxi-website",
+  },
+  {
+    title: "Weather App",
+    description: "Search a city for its temperature, humidity and wind speed.",
+    tags: ["React", "Vite"],
+    demo: "https://weather-app-eight-tau-58.vercel.app",
+    source: "https://github.com/prosperpaul/weather-app",
+  },
+  {
+    title: "Colour Guessing Game",
+    description: "Match the target colour from six options and build up a score.",
+    tags: ["JavaScript", "HTML", "CSS"],
+    demo: "https://hng-color-guessing-game.vercel.app",
+    source: "https://github.com/prosperpaul/HNG-color-guessing-game",
   },
 ];

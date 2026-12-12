@@ -1,12 +1,10 @@
 import { services } from "@/data/portfolio";
-import { Container, reveal, SectionHeader, Spotlight } from "./ui";
+import { Container, reveal, Spotlight } from "./ui";
 
 export default function Services() {
   return (
-    <section id="services" className="bg-page py-16 md:py-24">
+    <section id="services" className="overflow-x-clip bg-page pt-10 pb-16 md:pb-24">
       <Container>
-        <SectionHeader label="What You Get Working With Me" title="My Services" />
-
         {/* Flex-wrap (not grid) so an incomplete last row is centred */}
         <div className="flex flex-wrap justify-center gap-6">
           {services.map(({ title, description, icon: Icon }, i) => (
@@ -20,7 +18,7 @@ export default function Services() {
               <div className="reveal-pop shimmer relative mb-6 flex size-[52px] items-center justify-center overflow-hidden rounded-xl border border-accent/20 bg-linear-135 from-accent/20 to-accent-dark/10 transition-all duration-250 group-hover:scale-105 group-hover:border-accent group-hover:from-accent/35 group-hover:to-accent-dark/25 group-hover:shadow-[0_8px_20px_rgba(249,115,22,0.3),inset_0_0_20px_rgba(249,115,22,0.1)] md:size-[60px] md:group-hover:scale-110 md:group-hover:-rotate-5">
                 <Icon className="z-[1] text-2xl text-accent transition-transform duration-250 group-hover:scale-115 group-hover:rotate-5 group-hover:text-accent-light" />
               </div>
-              <h3 className="relative mb-3 text-xl font-bold text-ink transition-colors group-hover:text-accent">{title}</h3>
+              <h2 className="relative mb-3 text-xl font-bold text-ink transition-colors group-hover:text-accent">{title}</h2>
               <p className="relative text-sm leading-[1.7] text-ink-soft transition-colors group-hover:text-ink">
                 {description}
               </p>

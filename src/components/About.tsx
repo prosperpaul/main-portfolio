@@ -2,14 +2,12 @@ import Image from "next/image";
 import { FaGithub, FaLinkedinIn, FaStethoscope } from "react-icons/fa6";
 import { about, currentRole, site, stats } from "@/data/portfolio";
 import CountUp from "./motion/CountUp";
-import { buttonClass, Container, ExternalLink, reveal, SectionHeader, Spotlight } from "./ui";
+import { buttonClass, Container, ExternalLink, reveal, Spotlight } from "./ui";
 
 export default function About() {
   return (
-    <section id="about" className="bg-surface py-16 md:py-24">
+    <section id="about" className="bg-page pt-10 pb-16 md:pb-24">
       <Container>
-        <SectionHeader label="Get to Know" title="About Chiamaka" />
-
         <div className="grid items-center gap-12 text-center max-xs:p-6 lg:grid-cols-[1fr_1.2fr] lg:text-left">
           <div
             {...reveal("clip")}
@@ -59,7 +57,7 @@ export default function About() {
                 >
                   <Spotlight />
                   <Icon className="relative mx-auto mb-3 text-xl text-accent transition-transform duration-300 group-hover:scale-125" />
-                  <h4 className="relative mb-1 font-semibold text-ink">{title}</h4>
+                  <h2 className="relative mb-1 font-semibold text-ink">{title}</h2>
                   <p className="relative text-sm text-ink-soft">
                     <StatValue value={value} />
                   </p>
