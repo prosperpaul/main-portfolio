@@ -190,6 +190,8 @@ export type Project = {
   slug: string;
   /** Shown on the home page */
   featured?: boolean;
+  /** For work that isn't finished yet, e.g. "In progress" */
+  status?: string;
   title: string;
   /** One line on the value: what it's for and who it helps */
   description: string;
@@ -197,7 +199,8 @@ export type Project = {
   highlights: string[];
   image: string;
   alt: string;
-  demo: string;
+  /** Leave out if there's no public demo yet */
+  demo?: string;
   source: string;
   tags: string[];
   /** Paragraphs for the project's own page */
@@ -295,6 +298,61 @@ export const projects: Project[] = [
     ],
   },
   {
+    slug: "ngo-management-system",
+    title: "NGO Management System",
+    status: "In progress",
+    description:
+      "A public website and staff dashboard for a community NGO that shows donors exactly what each project has received and spent.",
+    highlights: [
+      "Every project shows the money received and spent",
+      "Online giving through Paystack",
+      "Staff dashboard for donors, volunteers, events and beneficiaries",
+    ],
+    image: "/assets/ngo-management-system.jpg",
+    alt: "Phoenix NGO website home page",
+    source: "https://github.com/David-Toas/NGO-Management-System",
+    tags: ["Next.js", "TypeScript", "MongoDB", "Paystack", "Tailwind"],
+    overview: [
+      "A public website and a staff dashboard for a community NGO, in one Next.js app. The public side shows what each project has received and spent, so donors can see how their money is used.",
+      "It started as a team project with an Express API, and I'm turning it into a single full-stack Next.js app with a redesigned public website. A gift only counts towards a project once its payment is confirmed.",
+    ],
+    features: [
+      "Programme, project and story pages, with a source beside every figure",
+      "Give online through Paystack, or pledge a bank transfer for staff to confirm",
+      "Save a place at events and apply to volunteer",
+      "Dashboard for projects, donations, donors, events, volunteers, beneficiaries and stories",
+      "Public, donor, volunteer, staff and admin roles, each with its own access",
+      "REST API documented at /api/docs",
+    ],
+  },
+  {
+    slug: "dchops",
+    title: "Dchops",
+    status: "In progress",
+    description:
+      "A food ordering app for a Lagos kitchen: browse the menu, fill a cart, check out and track the order.",
+    highlights: [
+      "Searchable menu with categories",
+      "Cart, checkout and order tracking",
+      "Admin page to manage orders and the menu",
+    ],
+    image: "/assets/dchops.jpg",
+    alt: "Dchops food ordering home page: Wetin you wan chop?",
+    source: "https://github.com/prosperpaul/DCHOPS",
+    tags: ["Next.js", "TypeScript", "PostgreSQL", "Drizzle", "Paystack"],
+    overview: [
+      "Dchops is a food ordering web app for a kitchen in Lagos, with the menu, cart, checkout, accounts and an admin page in one Next.js app. The API is part of the app, so there's no separate backend.",
+      "Prices are stored in kobo to avoid rounding errors, and it runs on its own embedded database during development, so there's nothing extra to install.",
+    ],
+    features: [
+      "Menu with categories and search",
+      "Cart and checkout with a delivery address",
+      "Accounts with email verification and password reset",
+      "Orders move from pending to confirmed, preparing and delivered",
+      "Admin page to manage orders and the menu",
+    ],
+  },
+  {
     slug: "afriwear",
     title: "AfriWear",
     description:
@@ -387,7 +445,7 @@ export const projects: Project[] = [
       "Dashboard of stock, active loans and overdue items",
       "Admin and attendant roles with different permissions",
     ],
-    image: "/assets/library.png",
+    image: "/assets/library.jpg",
     alt: "Library Management System",
     demo: "https://library-management-system-5.vercel.app/",
     source: "https://github.com/prosperpaul/Library-Management-System",
@@ -398,6 +456,7 @@ export const projects: Project[] = [
     ],
     features: [
       "Records for books, authors, students and attendants",
+      "Browse books by category, and read classic books online",
       "Issue and return books, with overdue loans flagged",
       "Dashboard of stock, active loans and overdue items",
       "Admin role with full control and a read-only attendant role",

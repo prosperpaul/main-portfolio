@@ -28,9 +28,11 @@ export default function ProjectCard({ project, number }: { project: Project; num
         </div>
         {/* Always visible on small screens; fades in on hover on larger ones */}
         <div className="absolute inset-0 flex items-end justify-center gap-4 bg-linear-to-t from-black/80 to-transparent p-4 md:items-center md:bg-linear-to-t md:from-black/90 md:via-black/40 md:to-black/20 md:p-0 md:opacity-0 md:transition-opacity md:duration-250 md:group-hover:opacity-100">
-          <ExternalLink href={project.demo} className={`${overlayBtn} bg-accent hover:bg-accent-dark`}>
-            <FaArrowUpRightFromSquare /> Live Demo
-          </ExternalLink>
+          {project.demo && (
+            <ExternalLink href={project.demo} className={`${overlayBtn} bg-accent hover:bg-accent-dark`}>
+              <FaArrowUpRightFromSquare /> Live Demo
+            </ExternalLink>
+          )}
           <ExternalLink
             href={project.source}
             className={`${overlayBtn} bg-white/15 backdrop-blur-sm hover:bg-white/25 md:group-hover:delay-100`}
@@ -41,8 +43,11 @@ export default function ProjectCard({ project, number }: { project: Project; num
       </div>
 
       <div className="relative p-4 xs:p-6">
-        <span className="mb-2 block text-xs font-semibold tracking-[0.1em] text-accent">
+        <span className="mb-2 flex items-center gap-3 text-xs font-semibold tracking-[0.1em] text-accent">
           {String(number).padStart(2, "0")}
+          {project.status && (
+            <span className="rounded-full border border-accent/40 bg-accent-subtle px-2.5 py-0.5 tracking-normal">{project.status}</span>
+          )}
         </span>
         <h3 className="mb-3 text-xl font-bold text-accent">
           <Link href={`/projects/${project.slug}`} className="hover:underline">

@@ -33,15 +33,17 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
 
   return (
     <>
-      <PageHeader label="Project" title={project.title} intro={project.description} />
+      <PageHeader label={project.status ? `Project · ${project.status}` : "Project"} title={project.title} intro={project.description} />
 
       <article className="bg-page pt-6 pb-16 md:pb-20">
         <Container>
           <div className="mb-10 flex flex-wrap justify-center gap-4">
-            <ExternalLink href={project.demo} data-magnetic className={buttonClass("primary")}>
-              <FaArrowUpRightFromSquare /> Live Demo
-            </ExternalLink>
-            <ExternalLink href={project.source} className={buttonClass("outline")}>
+            {project.demo && (
+              <ExternalLink href={project.demo} data-magnetic className={buttonClass("primary")}>
+                <FaArrowUpRightFromSquare /> Live Demo
+              </ExternalLink>
+            )}
+            <ExternalLink href={project.source} className={buttonClass(project.demo ? "outline" : "primary")}>
               <FaGithub /> Source Code
             </ExternalLink>
           </div>
