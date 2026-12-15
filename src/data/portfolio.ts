@@ -386,34 +386,7 @@ export const projects: Project[] = [
       "Seller page with an earnings calculator and application form",
     ],
   },
-  {
-    slug: "social-storefront",
-    title: "Social Storefront",
-    description:
-      "Gives Instagram and WhatsApp sellers their own shop page, so they stop retyping the same prices all day.",
-    highlights: [
-      "Buyers tap an item and WhatsApp opens with the order written",
-      "Every order builds the seller's customer list",
-      "Waitlist for sold-out items",
-    ],
-    image: "/assets/social-storefront.jpg",
-    alt: "Social Storefront landing page",
-    demo: "https://store-front-lime.vercel.app/",
-    source: "https://github.com/prosperpaul/store-front",
-    tags: ["Next.js", "TypeScript", "Supabase", "Tailwind"],
-    overview: [
-      "Many sellers on Instagram and WhatsApp answer the same price question all day and have no record of who bought from them. Social Storefront gives each one a public shop page: post an item once and share the link.",
-      "When a buyer orders, WhatsApp opens with the message already typed, and their details join the seller's customer list for the next time new stock arrives.",
-    ],
-    features: [
-      "A public shop page for every seller",
-      "Product management with photo upload",
-      "WhatsApp orders written automatically",
-      "Returning buyers reorder in a single tap",
-      "“Notify me” waitlist on sold items",
-      "Message drafts for new stock, with opt-outs respected",
-    ],
-  },
+
   {
     slug: "ecommerce-store",
     title: "E-commerce Store",
@@ -526,6 +499,13 @@ export type SmallProject = { title: string; description: string; tags: string[];
 
 /** Smaller builds, listed as compact rows under the main projects. */
 export const moreProjects: SmallProject[] = [
+  {
+    title: "Social Storefront",
+    description: "Shop pages for Instagram and WhatsApp sellers: buyers tap an item and WhatsApp opens with the order written.",
+    tags: ["Next.js", "TypeScript", "Supabase"],
+    demo: "https://store-front-lime.vercel.app/",
+    source: "https://github.com/prosperpaul/store-front",
+  },
   {
     title: "Task Manager",
     description: "Add, edit and filter tasks by status and priority, with progress stats. Saved in the browser.",
