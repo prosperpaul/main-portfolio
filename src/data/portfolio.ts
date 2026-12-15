@@ -37,7 +37,7 @@ export const site = {
   phone: "+2348109992453",
   phoneDisplay: "+234-810-999-2453",
   whatsapp: "https://wa.me/2348109992453",
-  cv: "/assets/Amaka_Nkwazema_CV.pdf",
+  cv: "/assets/Chiamaka_Nkwazema_CV.pdf",
   github: "https://github.com/prosperpaul",
   linkedin: "https://www.linkedin.com/in/chiamaka-prosper-nkwazema",
   twitter: "https://x.com/slimzzzy25576",
@@ -571,4 +571,34 @@ export const moreProjects: SmallProject[] = [
     demo: "https://hng-color-guessing-game.vercel.app",
     source: "https://github.com/prosperpaul/HNG-color-guessing-game",
   },
+];
+
+/** From the CV (public/assets/Chiamaka_Nkwazema_CV.pdf). */
+export const experience = [
+  {
+    role: "Frontend Engineer",
+    company: "Caretekk",
+    detail: "Digital healthcare platform · Remote",
+    period: "Apr 2026 – Present",
+    points: [
+      "Sole frontend developer on a seven-person team that delivered a telehealth platform",
+      "Integrated 15+ REST API endpoints for sign-in, patient records and appointment booking",
+      "Fixed frontend issues and improved performance, helping cut page load times by about 35%",
+      "Turned Figma designs into reusable, accessible React components",
+    ],
+    tags: ["Next.js", "React", "TypeScript", "Tailwind CSS", "REST APIs"],
+  },
+];
+
+export const education = {
+  degree: "B.Tech in Biotechnology (Bioinformatics option)",
+  school: "Federal University of Technology Owerri (FUTO)",
+};
+
+export const certifications = [
+  { title: "Winner, Africa Agility Hackathon", date: "2025", highlight: true },
+  { title: "Hackathon laptop winner, 3MTT Software Engineering Programme", date: "Mar – Dec 2024", highlight: true },
+  { title: "Software Engineering, LeapSchool Academy", date: "Mar – Dec 2025" },
+  { title: "Backend Development, Africa Agility", date: "Feb – May 2025" },
+  { title: "Fullstack Software Engineering, IBT Learning School", date: "Nov 2024 – Jul 2025" },
 ];

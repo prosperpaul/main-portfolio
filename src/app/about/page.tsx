@@ -1,5 +1,6 @@
 import About from "@/components/About";
 import CallToAction from "@/components/CallToAction";
+import Experience from "@/components/Experience";
 import PageHeader from "@/components/PageHeader";
 import TechStack from "@/components/TechStack";
 import { pageMetadata } from "@/lib/metadata";
@@ -15,6 +16,7 @@ export default function AboutPage() {
     <>
       <PageHeader label="Get to Know" title="About Chiamaka" />
       <About />
+      <Experience />
       <TechStack />
       <CallToAction />
     </>
